@@ -85,7 +85,13 @@
       above: 0pt,
       below: 1.6mm,
       breakable: false,
-      if i == struck { strike(stroke: 0.8pt)[– #t] } else [– #t],
+      // Dash in its own column, so wrapped lines align with the text.
+      grid(
+        columns: (auto, 1fr),
+        column-gutter: 0.3em,
+        if i == struck { strike(stroke: 0.8pt)[–] } else [–],
+        if i == struck { strike(stroke: 0.8pt, t) } else { t },
+      ),
     ))
     .join()
 }
