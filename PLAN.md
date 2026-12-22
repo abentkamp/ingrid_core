@@ -75,6 +75,8 @@ therefore driven by a **quality score**, not just legality.
   2. No entry longer than `max_len` (10).
   3. All white cells connected (flood fill).
   4. No two blocks orthogonally adjacent (true of the original; configurable).
+  6. No entries of 2 or 3 letters (default from puzzle 004 on; the pilot puzzles were too easy).
+     Measured: grids then have 33–37 entries and about half of them fill.
   5. Both letters of every 2-letter entry belong to a crossing entry (added after the pilot;
      002 and 003 were regenerated under it).
 - **Soft targets** (weighted penalties, tuned in milestone 1), modelled on the original:

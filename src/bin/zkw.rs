@@ -159,8 +159,9 @@ struct FillOpts {
     /// Allow words that already appear in other puzzles of the series
     #[arg(long)]
     allow_repeats: bool,
-    /// Grid rule: no entry shorter than this (3 = no 2-letter words, 4 = no 3-letter words either)
-    #[arg(long, default_value_t = 2)]
+    /// Grid rule: no entry shorter than this (2 = allow all, 3 = no 2-letter words, 4 = no 3-letter
+    /// words either). Default 4: short words made the pilot puzzles too easy.
+    #[arg(long, default_value_t = 4)]
     min_entry_len: usize,
     /// Grid preference: penalty per 2-letter entry (0 = no preference)
     #[arg(long, default_value_t = 0.0)]
@@ -168,8 +169,8 @@ struct FillOpts {
     /// Grid preference: penalty per 3-letter entry (0 = no preference)
     #[arg(long, default_value_t = 0.0)]
     three_letter_penalty: f64,
-    /// Grid target: fewest entries
-    #[arg(long, default_value_t = 40)]
+    /// Grid target: fewest entries (grids without short words have about 33-37)
+    #[arg(long, default_value_t = 28)]
     min_entries: usize,
     /// Grid target: most entries
     #[arg(long, default_value_t = 52)]

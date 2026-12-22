@@ -23,9 +23,15 @@ the German word list is in `german-puzzle-setup.md`.
 - 20–24 blocks, no two blocks sharing an edge.
 - Every white cell is part of an entry of at least 2 letters; all white cells are connected.
 - No entry longer than 10 letters.
-- Both letters of every 2-letter entry must also belong to a crossing entry.
-- Soft targets, modelled on the hand-made original grid: at most 2 entries of 9–10 letters, at most 4
-  two-letter entries, 40–52 entries in total, enough cells that belong to only one entry.
+- No entries of 2 or 3 letters (`--min-entry-len 4`, the default since puzzle 004). The pilot
+  puzzles 001–003 still have them and were found too easy. Such grids have about 33–37 entries and
+  more cells that belong to only one entry. About half of the patterns fill, versus about 80% with
+  short words, so a puzzle takes roughly 2 minutes instead of 15 seconds.
+- `--min-entry-len 2` restores the old rule, under which both letters of every 2-letter entry must
+  belong to a crossing entry. `--two-letter-penalty` / `--three-letter-penalty` keep short entries
+  as rare as possible without forbidding them.
+- Soft targets: at most 2 entries of 9–10 letters, at least 28 entries (`--min-entries`), enough
+  cells that belong to only one entry.
 
 **Words** (checked by the agent, see step 2):
 - Allowed: base forms (nominative singular), plurals, verb infinitives, adjective base forms,
