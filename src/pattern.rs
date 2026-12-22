@@ -31,6 +31,17 @@ pub struct PatternConfig {
     /// Hard rule: both letters of every 2-letter entry must also belong to a crossing entry.
     pub require_crossed_two_letter_entries: bool,
 
+    /// Hard rule: no entry shorter than this (2 allows everything, 3 forbids 2-letter entries,
+    /// 4 also forbids 3-letter entries).
+    pub min_entry_len: usize,
+
+    /// Soft penalty per 2-letter and per 3-letter entry, to keep short entries as rare as
+    /// possible. When either is above zero, the search doesn't stop at the first acceptable
+    /// pattern: it runs `best_of` full restarts and keeps the pattern with the lowest penalty.
+    pub two_letter_weight: f64,
+    pub three_letter_weight: f64,
+    pub best_of: usize,
+
     /// Entries longer than this are "long": allowed, but penalized.
     pub long_threshold: usize,
 
@@ -70,6 +81,10 @@ impl PatternConfig {
             max_len: 10,
             forbid_adjacent_blocks: true,
             require_crossed_two_letter_entries: true,
+            min_entry_len: 2,
+            two_letter_weight: 0.0,
+            three_letter_weight: 0.0,
+            best_of: 5,
             long_threshold: 8,
             max_long_entries: 2,
             max_two_letter_entries: 4,
@@ -113,6 +128,7 @@ pub struct PatternStats {
     pub blocks: usize,
     pub entries: usize,
     pub two_letter_entries: usize,
+    pub three_letter_entries: usize,
     pub long_entries: usize,
     pub longest_entry: usize,
 
@@ -253,6 +269,9 @@ impl Pattern {
             if run.len == 2 {
                 stats.two_letter_entries += 1;
             }
+            if run.len == 3 {
+                stats.three_letter_entries += 1;
+            }
             if run.len > long_threshold {
                 stats.long_entries += 1;
             }
@@ -355,7 +374,24 @@ pub fn hard_violations(stats: &PatternStats, config: &PatternConfig) -> usize {
         } else {
             0
         }
+        + if config.min_entry_len > 2 {
+            stats.two_letter_entries
+        } else {
+            0
+        }
+        + if config.min_entry_len > 3 {
+            stats.three_letter_entries
+        } else {
+            0
+        }
         + block_range_violation
+}
+
+/// The part of the soft penalty that counts short entries (zero unless weights are set).
+#[must_use]
+pub fn short_entry_penalty(stats: &PatternStats, config: &PatternConfig) -> f64 {
+    config.two_letter_weight * stats.two_letter_entries as f64
+        + config.three_letter_weight * stats.three_letter_entries as f64
 }
 
 /// Soft penalty: how far the pattern is from the targets that make dense grids fillable.
@@ -392,18 +428,29 @@ pub fn is_legal(pattern: &Pattern, config: &PatternConfig) -> bool {
     hard_violations(&pattern.stats(config.max_len, config.long_threshold), config) == 0
 }
 
-fn energy(pattern: &Pattern, config: &PatternConfig) -> (usize, f64) {
+/// (hard violations, soft penalty without short entries, short-entry penalty).
+fn energy(pattern: &Pattern, config: &PatternConfig) -> (usize, f64, f64) {
     let stats = pattern.stats(config.max_len, config.long_threshold);
-    let hard = hard_violations(&stats, config);
-    let soft = soft_penalty(&stats, config);
-    (hard, soft)
+    (
+        hard_violations(&stats, config),
+        soft_penalty(&stats, config),
+        short_entry_penalty(&stats, config),
+    )
 }
 
 /// Generate a pattern that satisfies the hard constraints and has a soft penalty of at most
 /// `config.target_soft_penalty`, or `None` if that wasn't reached within `max_restarts`.
+///
+/// With short-entry weights set, the target applies to the soft penalty without them, and the
+/// search keeps going: it runs up to `best_of` restarts that reach the target and returns the
+/// pattern with the fewest (weighted) short entries seen in any of them.
 pub fn generate_pattern<R: Rng>(config: &PatternConfig, rng: &mut R) -> Option<Pattern> {
     let cell_count = config.width * config.height;
     assert!(config.min_blocks <= config.max_blocks && config.max_blocks < cell_count);
+    let minimize_short = config.two_letter_weight > 0.0 || config.three_letter_weight > 0.0;
+
+    let mut best: Option<(f64, Pattern)> = None;
+    let mut successful_restarts = 0;
 
     for _ in 0..config.max_restarts {
         let block_count = rng.random_range(config.min_blocks..=config.max_blocks);
@@ -419,10 +466,17 @@ pub fn generate_pattern<R: Rng>(config: &PatternConfig, rng: &mut R) -> Option<P
             blocks,
         };
 
-        let (mut hard, mut soft) = energy(&pattern, config);
+        let mut reached_target = false;
+        let (mut hard, mut soft, mut short) = energy(&pattern, config);
         for step in 0..config.steps_per_restart {
             if hard == 0 && soft <= config.target_soft_penalty {
-                return Some(pattern);
+                if !minimize_short {
+                    return Some(pattern);
+                }
+                reached_target = true;
+                if best.as_ref().map_or(true, |(score, _)| short < *score) {
+                    best = Some((short, pattern.clone()));
+                }
             }
 
             // Temperature falls linearly from 3.0 to 0.05 over the restart.
@@ -438,11 +492,13 @@ pub fn generate_pattern<R: Rng>(config: &PatternConfig, rng: &mut R) -> Option<P
             pattern.blocks[from] = false;
             pattern.blocks[to] = true;
 
-            let (new_hard, new_soft) = energy(&pattern, config);
-            let delta = HARD_WEIGHT * (new_hard as f64 - hard as f64) + (new_soft - soft);
+            let (new_hard, new_soft, new_short) = energy(&pattern, config);
+            let delta = HARD_WEIGHT * (new_hard as f64 - hard as f64)
+                + (new_soft + new_short - soft - short);
             if delta <= 0.0 || rng.random::<f64>() < (-delta / temperature).exp() {
                 hard = new_hard;
                 soft = new_soft;
+                short = new_short;
             } else {
                 pattern.blocks[to] = false;
                 pattern.blocks[from] = true;
@@ -450,11 +506,23 @@ pub fn generate_pattern<R: Rng>(config: &PatternConfig, rng: &mut R) -> Option<P
         }
 
         if hard == 0 && soft <= config.target_soft_penalty {
-            return Some(pattern);
+            if !minimize_short {
+                return Some(pattern);
+            }
+            reached_target = true;
+            if best.as_ref().map_or(true, |(score, _)| short < *score) {
+                best = Some((short, pattern.clone()));
+            }
+        }
+        if reached_target {
+            successful_restarts += 1;
+            if successful_restarts >= config.best_of {
+                break;
+            }
         }
     }
 
-    None
+    best.map(|(_, pattern)| pattern)
 }
 
 #[cfg(test)]
@@ -535,6 +603,41 @@ mod tests {
         assert_eq!(stats.uncrossed_two_letter_cells, 2);
         let pattern = Pattern::from_template("..\n..\n").unwrap();
         assert_eq!(pattern.stats(10, 8).uncrossed_two_letter_cells, 0);
+    }
+
+    #[test]
+    fn min_entry_len_is_a_hard_rule() {
+        let mut config = PatternConfig::like_original_17x8();
+        config.min_entry_len = 4;
+        config.min_entries = 20;
+        for seed in 0..3 {
+            let mut rng = SmallRng::seed_from_u64(seed);
+            if let Some(pattern) = generate_pattern(&config, &mut rng) {
+                let stats = pattern.stats(config.max_len, config.long_threshold);
+                assert_eq!(stats.two_letter_entries + stats.three_letter_entries, 0);
+                assert!(is_legal(&pattern, &config));
+            }
+        }
+    }
+
+    #[test]
+    fn short_entry_weights_reduce_short_entries() {
+        let base = PatternConfig::like_original_17x8();
+        let mut weighted = base.clone();
+        weighted.two_letter_weight = 5.0;
+        weighted.three_letter_weight = 2.0;
+        weighted.min_entries = 30;
+        let count = |config: &PatternConfig| -> usize {
+            (0..5)
+                .map(|seed| {
+                    let mut rng = SmallRng::seed_from_u64(seed);
+                    let p = generate_pattern(config, &mut rng).expect("pattern");
+                    let s = p.stats(config.max_len, config.long_threshold);
+                    s.two_letter_entries + s.three_letter_entries
+                })
+                .sum()
+        };
+        assert!(count(&weighted) < count(&base));
     }
 
     #[test]

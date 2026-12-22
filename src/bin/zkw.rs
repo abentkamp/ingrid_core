@@ -159,6 +159,21 @@ struct FillOpts {
     /// Allow words that already appear in other puzzles of the series
     #[arg(long)]
     allow_repeats: bool,
+    /// Grid rule: no entry shorter than this (3 = no 2-letter words, 4 = no 3-letter words either)
+    #[arg(long, default_value_t = 2)]
+    min_entry_len: usize,
+    /// Grid preference: penalty per 2-letter entry (0 = no preference)
+    #[arg(long, default_value_t = 0.0)]
+    two_letter_penalty: f64,
+    /// Grid preference: penalty per 3-letter entry (0 = no preference)
+    #[arg(long, default_value_t = 0.0)]
+    three_letter_penalty: f64,
+    /// Grid target: fewest entries
+    #[arg(long, default_value_t = 40)]
+    min_entries: usize,
+    /// Grid target: most entries
+    #[arg(long, default_value_t = 52)]
+    max_entries: usize,
 }
 
 struct Error(String);
@@ -477,6 +492,11 @@ fn pattern_config(opts: &FillOpts) -> PatternConfig {
         min_blocks: opts.min_blocks,
         max_blocks: opts.max_blocks,
         max_len: opts.max_len,
+        min_entry_len: opts.min_entry_len,
+        two_letter_weight: opts.two_letter_penalty,
+        three_letter_weight: opts.three_letter_penalty,
+        min_entries: opts.min_entries,
+        max_entries: opts.max_entries,
         ..PatternConfig::like_original_17x8()
     }
 }
@@ -595,6 +615,11 @@ fn puzzle_json(
             "max_blocks": opts.max_blocks,
             "fill_tries": opts.fill_tries,
             "require_crossed_two_letter_entries": true,
+            "min_entry_len": opts.min_entry_len,
+            "two_letter_penalty": opts.two_letter_penalty,
+            "three_letter_penalty": opts.three_letter_penalty,
+            "min_entries": opts.min_entries,
+            "max_entries": opts.max_entries,
         },
         "width": pattern.width,
         "height": pattern.height,
@@ -919,10 +944,11 @@ fn cmd_pattern(seed: u64, count: u64, show: usize, opts: &FillOpts) -> Result<()
             since_last_success = Duration::ZERO;
         }
         println!(
-            "#{i:>3} blocks {:>2} entries {:>2} 2-letter {} long {} longest {:>2} single-cells {:>2}  {} {:.2?}",
+            "#{i:>3} blocks {:>2} entries {:>2} 2-letter {} 3-letter {:>2} long {} longest {:>2} single-cells {:>2}  {} {:.2?}",
             stats.blocks,
             stats.entries,
             stats.two_letter_entries,
+            stats.three_letter_entries,
             stats.long_entries,
             stats.longest_entry,
             stats.single_entry_cells,
