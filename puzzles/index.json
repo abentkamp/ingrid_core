@@ -18,6 +18,12 @@
       "dir": "003",
       "puzzle": "/puzzles/003/puzzle.json",
       "clues": "/puzzles/003/clues.json"
+    },
+    {
+      "number": 4,
+      "dir": "004",
+      "puzzle": "/puzzles/004/puzzle.json",
+      "clues": "/puzzles/004/clues.json"
     }
   ]
 }

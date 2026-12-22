@@ -1,0 +1,363 @@
+{
+  "series": "Zuordnungs-Kreuzwort",
+  "number": 4,
+  "base_seed": 1000,
+  "pattern_attempt": 11,
+  "fill_seed": 16965007225021416165,
+  "refill_round": 2,
+  "blocklist_commit": "464603f3333bb69dac12fd4fcae3302a79621a8d+dirty",
+  "wordlist_hash": "6b5b73c5d5904798",
+  "words_checked": true,
+  "solution_hash": "889177f4c6cfb1e0",
+  "settings": {
+    "min_score": 50,
+    "short_min_score": 40,
+    "short_len": 3,
+    "max_len": 10,
+    "min_blocks": 20,
+    "max_blocks": 24,
+    "fill_tries": 30,
+    "require_crossed_two_letter_entries": true,
+    "min_entry_len": 4,
+    "two_letter_penalty": 0.0,
+    "three_letter_penalty": 0.0,
+    "min_entries": 28,
+    "max_entries": 52
+  },
+  "width": 17,
+  "height": 8,
+  "pattern": [
+    "#.#.#......#.....",
+    ".......#.#......#",
+    "#.#........#.....",
+    ".........#.......",
+    "......#........#.",
+    ".#......#.#......",
+    "....#.#......#.#.",
+    ".#......#.#.#...."
+  ],
+  "solution": [
+    "#H#D#PALLAS#MILAN",
+    "TELEFON#I#PHASEN#",
+    "#X#KARTHAGO#TRUNK",
+    "SEBASTIAN#THEATER",
+    "IRANER#SEKTOREN#E",
+    "P#DARAUS#N#EILAND",
+    "POET#E#EPOCHE#N#I",
+    "E#NEWTON#X#E#ETAT"
+  ],
+  "hint_word": {
+    "word": "FASER",
+    "row": 2,
+    "col": 5,
+    "dir": "down"
+  },
+  "hint_letter": "N",
+  "revealed_count": 17,
+  "revealed": [
+    [
+      1,
+      17
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      8
+    ]
+  ],
+  "across": [
+    {
+      "word": "SEKTOREN",
+      "row": 5,
+      "col": 8,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "TELEFON",
+      "row": 2,
+      "col": 1,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "TRUNK",
+      "row": 3,
+      "col": 13,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "SEBASTIAN",
+      "row": 4,
+      "col": 1,
+      "len": 9,
+      "score": 55
+    },
+    {
+      "word": "EPOCHE",
+      "row": 7,
+      "col": 8,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "EILAND",
+      "row": 6,
+      "col": 12,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "PHASEN",
+      "row": 2,
+      "col": 11,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "ETAT",
+      "row": 8,
+      "col": 14,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "IRANER",
+      "row": 5,
+      "col": 1,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "PALLAS",
+      "row": 1,
+      "col": 6,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "THEATER",
+      "row": 4,
+      "col": 11,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "POET",
+      "row": 7,
+      "col": 1,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "NEWTON",
+      "row": 8,
+      "col": 3,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "KARTHAGO",
+      "row": 3,
+      "col": 4,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "DARAUS",
+      "row": 6,
+      "col": 3,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "MILAN",
+      "row": 1,
+      "col": 13,
+      "len": 5,
+      "score": 50
+    }
+  ],
+  "down": [
+    {
+      "word": "HEXER",
+      "row": 1,
+      "col": 2,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "KNOX",
+      "row": 5,
+      "col": 10,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "HASSEN",
+      "row": 3,
+      "col": 8,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "MATERIE",
+      "row": 1,
+      "col": 13,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "HOEHE",
+      "row": 4,
+      "col": 12,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "LIANE",
+      "row": 1,
+      "col": 9,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "LEUTNANT",
+      "row": 1,
+      "col": 15,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "ANNE",
+      "row": 1,
+      "col": 16,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "DEKANATE",
+      "row": 1,
+      "col": 4,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "SIPPE",
+      "row": 4,
+      "col": 1,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ISRAEL",
+      "row": 1,
+      "col": 14,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "KREDIT",
+      "row": 3,
+      "col": 17,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "ANTI",
+      "row": 1,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "BADEN",
+      "row": 4,
+      "col": 3,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "PORTRAET",
+      "row": 1,
+      "col": 6,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "FASER",
+      "row": 2,
+      "col": 5,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "SPOTT",
+      "row": 1,
+      "col": 11,
+      "len": 5,
+      "score": 50
+    }
+  ],
+  "repeats_excluded": 133
+}

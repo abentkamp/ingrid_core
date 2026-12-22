@@ -149,3 +149,8 @@ UMZOG     # Präteritum von umziehen
 DALAI     # nur in "Dalai Lama"
 DORFE     # Dativ, veraltet (dem Dorfe)
 GETARNT   # Partizip, nicht lexikalisiert
+BIRGT     # 3. Person von bergen
+GEFILTERT # Partizip, nicht lexikalisiert
+GESTELLT  # Partizip, nicht lexikalisiert
+GETESTET  # Partizip, nicht lexikalisiert
+SAELEN    # Dativ Plural (Plural: SAELE)
