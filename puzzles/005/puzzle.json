@@ -1,0 +1,435 @@
+{
+  "series": "Zuordnungs-Kreuzwort",
+  "number": 5,
+  "base_seed": 1000,
+  "pattern_attempt": 15,
+  "fill_seed": 9816940885509554699,
+  "refill_round": 6,
+  "blocklist_commit": "d686df6f8a3be0341a41a21031dfb56ab0c7bd75+dirty",
+  "wordlist_hash": "ac5811f607791f61",
+  "words_checked": true,
+  "solution_hash": "978dab9db9d8e0c6",
+  "settings": {
+    "min_score": 50,
+    "short_min_score": 40,
+    "short_len": 3,
+    "max_len": 10,
+    "min_blocks": 20,
+    "max_blocks": 24,
+    "fill_tries": 30,
+    "require_crossed_two_letter_entries": true,
+    "min_entry_len": 4,
+    "two_letter_penalty": 0.0,
+    "three_letter_penalty": 0.0,
+    "min_entries": 28,
+    "max_entries": 52
+  },
+  "width": 17,
+  "height": 8,
+  "pattern": [
+    ".....#.....#....#",
+    "#......#.#.......",
+    ".....#.....#....#",
+    "#......#.........",
+    "....#.....#....#.",
+    ".#.#........#....",
+    "....#.....#....#.",
+    ".#.#........#...."
+  ],
+  "solution": [
+    "ZIVIL#APPLE#SAAL#",
+    "#SODANN#I#PFENNIG",
+    "TALER#SUPPE#LEAR#",
+    "#ALASKA#EINTEILEN",
+    "EKEL#REELL#INGO#A",
+    "L#N#MITHILFE#NGOS",
+    "BUDE#SZENE#FREI#E",
+    "E#S#MEERENGE#NEUN"
+  ],
+  "hint_word": {
+    "word": "KRISE",
+    "row": 4,
+    "col": 6,
+    "dir": "down"
+  },
+  "hint_letter": "E",
+  "revealed_count": 28,
+  "revealed": [
+    [
+      1,
+      11
+    ],
+    [
+      2,
+      13
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      4,
+      13
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      7,
+      17
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      8,
+      15
+    ]
+  ],
+  "across": [
+    {
+      "word": "EINTEILEN",
+      "row": 4,
+      "col": 9,
+      "len": 9,
+      "score": 50
+    },
+    {
+      "word": "SZENE",
+      "row": 7,
+      "col": 6,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "REELL",
+      "row": 5,
+      "col": 6,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "SUPPE",
+      "row": 3,
+      "col": 7,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ALASKA",
+      "row": 4,
+      "col": 2,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "MEERENGE",
+      "row": 8,
+      "col": 5,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "FREI",
+      "row": 7,
+      "col": 12,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "SODANN",
+      "row": 2,
+      "col": 2,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "APPLE",
+      "row": 1,
+      "col": 7,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "PFENNIG",
+      "row": 2,
+      "col": 11,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "MITHILFE",
+      "row": 6,
+      "col": 5,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "NGOS",
+      "row": 6,
+      "col": 14,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ZIVIL",
+      "row": 1,
+      "col": 1,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "TALER",
+      "row": 3,
+      "col": 1,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "EKEL",
+      "row": 5,
+      "col": 1,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "INGO",
+      "row": 5,
+      "col": 12,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "SAAL",
+      "row": 1,
+      "col": 13,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "BUDE",
+      "row": 7,
+      "col": 1,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "LEAR",
+      "row": 3,
+      "col": 13,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "NEUN",
+      "row": 8,
+      "col": 14,
+      "len": 4,
+      "score": 55
+    }
+  ],
+  "down": [
+    {
+      "word": "ANSAETZE",
+      "row": 1,
+      "col": 7,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "LARS",
+      "row": 1,
+      "col": 5,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "PILLEN",
+      "row": 3,
+      "col": 10,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "IDEAL",
+      "row": 1,
+      "col": 4,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "KRISE",
+      "row": 4,
+      "col": 6,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "PIPELINE",
+      "row": 1,
+      "col": 9,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "ELBE",
+      "row": 5,
+      "col": 1,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "LIRE",
+      "row": 1,
+      "col": 16,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "NASEN",
+      "row": 4,
+      "col": 17,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "EPEN",
+      "row": 1,
+      "col": 11,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ANEIGNEN",
+      "row": 1,
+      "col": 14,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "ISAAK",
+      "row": 1,
+      "col": 2,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "EHER",
+      "row": 5,
+      "col": 8,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "SELEN",
+      "row": 1,
+      "col": 13,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ANALOGIE",
+      "row": 1,
+      "col": 15,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "VOLLENDS",
+      "row": 1,
+      "col": 3,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "TIEFE",
+      "row": 4,
+      "col": 12,
+      "len": 5,
+      "score": 55
+    }
+  ],
+  "repeats_excluded": 166
+}

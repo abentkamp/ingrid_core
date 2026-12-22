@@ -154,3 +154,19 @@ GEFILTERT # Partizip, nicht lexikalisiert
 GESTELLT  # Partizip, nicht lexikalisiert
 GETESTET  # Partizip, nicht lexikalisiert
 SAELEN    # Dativ Plural (Plural: SAELE)
+ACTA      # nur in "ad acta"
+GEWARTET  # Partizip, nicht lexikalisiert
+WAERMER   # Komparativ
+ERLAG     # Präteritum von erliegen
+GELAEUTET # Partizip, nicht lexikalisiert
+GENAGELT  # Partizip, nicht lexikalisiert
+GESTIMMT  # Partizip, nicht lexikalisiert
+HOBEN     # Präteritum von heben
+SPRANGEN  # Präteritum von springen
+GEBREMST  # Partizip, nicht lexikalisiert
+GERAECHT  # Partizip, nicht lexikalisiert
+NOETEN    # Dativ Plural (Plural: NOETE)
+SANDTE    # Präteritum von senden
+ERSTICHT  # 3. Person von erstechen
+HOHE      # flektiert (Grundform HOCH)
+SASS      # Präteritum von sitzen
