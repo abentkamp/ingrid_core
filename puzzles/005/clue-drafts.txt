@@ -28,7 +28,7 @@ ELBE | Fluss durch Dresden | Strom in Hamburg | Fließt in die Nordsee
 LIRE | Alte italienische Währung (Mz.) | Münzen vor dem Euro in Rom | Italienisches Geld (Mz.)
 NASEN | Riechorgane (Mz.) | Zinken (Mz., ugs.) | Rüssel
 EPEN | Heldengedichte (Mz.) | Ilias und Odyssee | Lange Versdichtungen
-ANEIGNEN | Erlernen | Sich etwas zu eigen machen | In Besitz nehmen
+ANEIGNEN | Erlernen | Sich etwas beibringen | In Besitz nehmen
 ISAAK | Sohn Abrahams | Vater von Jakob und Esau | Biblischer Patriarch
 EHER | Zeitiger, vormals | Lieber, vielmehr | Wahrscheinlicher
 SELEN | Chemisches Element | Halbmetall | Spurenelement (Se)
