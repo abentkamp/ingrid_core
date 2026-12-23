@@ -30,7 +30,7 @@ KELLEREI | Weinbetrieb | Sektherstellung | Lagerbetrieb für Wein
 GESTIK | Gebärdensprache | Handbewegungen | Körpersprache
 EHELEUTE | Verheiratetes Paar | Gatten | Mann und Frau mit Trauschein
 TARA | Verpackungsgewicht | Plantage in „Vom Winde verweht“ | Leergewicht
-KNESSET | Israelisches Parlament | Volksvertretung in Jerusalem | Parlament Israels
+KNESSET | Israelisches Parlament | Volksvertretung in Jerusalem | Hebräisch für „Versammlung“
 AGENT | Spion | Vermittler | Geheimdienstler
 HERZ | Blutpumpe | Spielkartenfarbe | Zentrum, Kern
 HERMANN | Männername | Cherusker (Arminius) | … Hesse
