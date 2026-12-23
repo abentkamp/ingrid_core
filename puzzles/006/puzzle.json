@@ -1,0 +1,406 @@
+{
+  "series": "Zuordnungs-Kreuzwort",
+  "number": 6,
+  "base_seed": 1000,
+  "pattern_attempt": 5,
+  "fill_seed": 1492296575176726543,
+  "refill_round": 2,
+  "blocklist_commit": "a0e5a623c2e393dc22101e104da4afcfea9e57ab+dirty",
+  "wordlist_hash": "27110ee66eaf0fc7",
+  "words_checked": true,
+  "solution_hash": "552bca071c784f7b",
+  "settings": {
+    "min_score": 50,
+    "short_min_score": 40,
+    "short_len": 3,
+    "max_len": 10,
+    "min_blocks": 20,
+    "max_blocks": 24,
+    "fill_tries": 30,
+    "require_crossed_two_letter_entries": true,
+    "min_entry_len": 4,
+    "two_letter_penalty": 0.0,
+    "three_letter_penalty": 0.0,
+    "min_entries": 28,
+    "max_entries": 52
+  },
+  "width": 17,
+  "height": 8,
+  "pattern": [
+    "......#.#....#.#.",
+    "#.#.#.....#......",
+    "......#.#......#.",
+    "....#.....#......",
+    ".......#.........",
+    ".....#.....#.....",
+    "#.#....#....#....",
+    ".....#.....#....#"
+  ],
+  "solution": [
+    "OBJEKT#T#KARG#E#K",
+    "#E#H#ALICE#AEHREN",
+    "INTERN#P#LASSEN#E",
+    "REAL#NEPAL#STRESS",
+    "ANREGEN#GEHEIMNIS",
+    "KNAUR#TIERE#KANTE",
+    "#E#TAGE#NERV#NETT",
+    "ENKEL#NOTIZ#INNE#"
+  ],
+  "hint_word": {
+    "word": "KNAUR",
+    "row": 6,
+    "col": 1,
+    "dir": "across"
+  },
+  "hint_letter": "N",
+  "revealed_count": 20,
+  "revealed": [
+    [
+      2,
+      17
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      15
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      15
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      8,
+      15
+    ]
+  ],
+  "across": [
+    {
+      "word": "KNAUR",
+      "row": 6,
+      "col": 1,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ANREGEN",
+      "row": 5,
+      "col": 1,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "KANTE",
+      "row": 6,
+      "col": 13,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "TAGE",
+      "row": 7,
+      "col": 4,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "TIERE",
+      "row": 6,
+      "col": 7,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "AEHREN",
+      "row": 2,
+      "col": 12,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "ALICE",
+      "row": 2,
+      "col": 6,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "LASSEN",
+      "row": 3,
+      "col": 10,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "INTERN",
+      "row": 3,
+      "col": 1,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "NEPAL",
+      "row": 4,
+      "col": 6,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "NETT",
+      "row": 7,
+      "col": 14,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "OBJEKT",
+      "row": 1,
+      "col": 1,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "STRESS",
+      "row": 4,
+      "col": 12,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "GEHEIMNIS",
+      "row": 5,
+      "col": 9,
+      "len": 9,
+      "score": 55
+    },
+    {
+      "word": "ENKEL",
+      "row": 8,
+      "col": 1,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "REAL",
+      "row": 4,
+      "col": 1,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "KARG",
+      "row": 1,
+      "col": 10,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "NOTIZ",
+      "row": 8,
+      "col": 7,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "INNE",
+      "row": 8,
+      "col": 13,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "NERV",
+      "row": 7,
+      "col": 9,
+      "len": 4,
+      "score": 50
+    }
+  ],
+  "down": [
+    {
+      "word": "BENENNEN",
+      "row": 1,
+      "col": 2,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "TANNE",
+      "row": 1,
+      "col": 6,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "SITTE",
+      "row": 4,
+      "col": 16,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "RASSE",
+      "row": 1,
+      "col": 12,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "ERNENNEN",
+      "row": 1,
+      "col": 15,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "IRAK",
+      "row": 3,
+      "col": 1,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "TIPP",
+      "row": 1,
+      "col": 8,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "GRAL",
+      "row": 5,
+      "col": 5,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "KELLEREI",
+      "row": 1,
+      "col": 10,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "GESTIK",
+      "row": 1,
+      "col": 13,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "EHELEUTE",
+      "row": 1,
+      "col": 4,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "TARA",
+      "row": 3,
+      "col": 3,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "KNESSET",
+      "row": 1,
+      "col": 17,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "AGENT",
+      "row": 4,
+      "col": 9,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "HERZ",
+      "row": 5,
+      "col": 11,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "HERMANN",
+      "row": 2,
+      "col": 14,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "ENTEN",
+      "row": 4,
+      "col": 7,
+      "len": 5,
+      "score": 50
+    }
+  ],
+  "repeats_excluded": 203,
+  "excluded": [
+    "RASSEN"
+  ]
+}

@@ -170,3 +170,7 @@ SANDTE    # Präteritum von senden
 ERSTICHT  # 3. Person von erstechen
 HOHE      # flektiert (Grundform HOCH)
 SASS      # Präteritum von sitzen
+GNADEN    # nur in "von Gottes Gnaden"
+KANAELEN  # Dativ Plural (Plural: KANAELE)
+SAEHE     # Konjunktiv von sehen
+WIES      # Präteritum von weisen

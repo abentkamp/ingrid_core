@@ -1,0 +1,2 @@
+# Nur fuer dieses Raetsel ausgeschlossen
+RASSEN    # RASSE stand im selben Gitter (Variante)
