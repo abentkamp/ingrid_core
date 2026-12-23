@@ -1,0 +1,8 @@
+{
+  "_comment": "User's difficulty rating per puzzle after solving or reviewing it (leicht / mittel / schwer).",
+  "001": "leicht",
+  "002": "leicht",
+  "003": "leicht",
+  "004": "schwer",
+  "005": "schwer"
+}

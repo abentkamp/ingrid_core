@@ -208,7 +208,15 @@ published. Render a page to PNG and look at it before handing PDFs over:
 .tools/typst compile --root . --input nr=001 --format png --ppi 80 typst/einzeln.typ "/tmp/p-{p}.png"
 ```
 
-### 7. Commit
+### 7. Difficulty rating
+
+After the user has solved or reviewed a puzzle, ask how hard it was (leicht / mittel / schwer), add
+it to `puzzles/ratings.json`, and run `python3 -I scripts/puzzle-stats.py`. That rewrites
+`puzzles/RATINGS.md`, a table of the ratings next to measurable properties (number of words, words
+of ≤ 3 letters, average word length, cells in only one word, pre-filled cells). Use it to judge
+whether generator settings make puzzles harder or easier.
+
+### 8. Commit
 
 Commit the puzzle directories, the updated block and approved lists and the PDFs together, and
 push. `Cargo.lock` is tracked on purpose (reproducible fills).
