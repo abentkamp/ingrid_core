@@ -174,3 +174,9 @@ GNADEN    # nur in "von Gottes Gnaden"
 KANAELEN  # Dativ Plural (Plural: KANAELE)
 SAEHE     # Konjunktiv von sehen
 WIES      # Präteritum von weisen
+GINGE     # Konjunktiv von gehen
+LAENGER   # Komparativ
+MIED      # Präteritum von meiden
+GEAHNDET  # Partizip, nicht lexikalisiert
+DIESELBE  # flektiert (Grundform DERSELBE)
+GEMIEDEN  # Partizip, nicht lexikalisiert

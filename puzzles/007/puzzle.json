@@ -1,0 +1,373 @@
+{
+  "series": "Zuordnungs-Kreuzwort",
+  "number": 7,
+  "base_seed": 1000,
+  "pattern_attempt": 1,
+  "fill_seed": 12825040080417416718,
+  "refill_round": 3,
+  "blocklist_commit": "dff64d237d4230da974a04cb631f0cc08ffe3721+dirty",
+  "wordlist_hash": "dedf77e3be473496",
+  "words_checked": true,
+  "solution_hash": "27ca7d44f33baf30",
+  "settings": {
+    "min_score": 50,
+    "short_min_score": 40,
+    "short_len": 3,
+    "max_len": 10,
+    "min_blocks": 20,
+    "max_blocks": 24,
+    "fill_tries": 30,
+    "require_crossed_two_letter_entries": true,
+    "min_entry_len": 4,
+    "two_letter_penalty": 0.0,
+    "three_letter_penalty": 0.0,
+    "min_entries": 28,
+    "max_entries": 52
+  },
+  "width": 17,
+  "height": 8,
+  "pattern": [
+    "....#.....#.#....",
+    "#.....#......#.#.",
+    "....#.....#......",
+    "#.....#..........",
+    "........#.#......",
+    ".....#.#....#....",
+    "........#.#....#.",
+    ".#.#.#.#....#...."
+  ],
+  "solution": [
+    "JENS#GRATE#F#EMMA",
+    "#PATER#TRIKOT#A#B",
+    "LIMA#ELLEN#RAMSES",
+    "#SENAT#AUSGEBUCHT",
+    "KONGRESS#T#LUTHER",
+    "ADLER#O#KAHL#TINA",
+    "LEONARDO#N#EDEN#K",
+    "T#S#Y#A#ODEN#REST"
+  ],
+  "hint_word": {
+    "word": "ADLER",
+    "row": 6,
+    "col": 1,
+    "dir": "across"
+  },
+  "hint_letter": "T",
+  "revealed_count": 16,
+  "revealed": [
+    [
+      1,
+      9
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      2,
+      13
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      17
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      17
+    ]
+  ],
+  "across": [
+    {
+      "word": "TINA",
+      "row": 6,
+      "col": 14,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "JENS",
+      "row": 1,
+      "col": 1,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "TRIKOT",
+      "row": 2,
+      "col": 8,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "KAHL",
+      "row": 6,
+      "col": 9,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "ELLEN",
+      "row": 3,
+      "col": 6,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "ADLER",
+      "row": 6,
+      "col": 1,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "SENAT",
+      "row": 4,
+      "col": 2,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "ODEN",
+      "row": 8,
+      "col": 9,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "LEONARDO",
+      "row": 7,
+      "col": 1,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "EMMA",
+      "row": 1,
+      "col": 14,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "RAMSES",
+      "row": 3,
+      "col": 12,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "GRATE",
+      "row": 1,
+      "col": 6,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "KONGRESS",
+      "row": 5,
+      "col": 1,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "REST",
+      "row": 8,
+      "col": 14,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "EDEN",
+      "row": 7,
+      "col": 12,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "LUTHER",
+      "row": 5,
+      "col": 12,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "LIMA",
+      "row": 3,
+      "col": 1,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "AUSGEBUCHT",
+      "row": 4,
+      "col": 8,
+      "len": 10,
+      "score": 50
+    },
+    {
+      "word": "PATER",
+      "row": 2,
+      "col": 2,
+      "len": 5,
+      "score": 55
+    }
+  ],
+  "down": [
+    {
+      "word": "ATLAS",
+      "row": 1,
+      "col": 8,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "GRETE",
+      "row": 1,
+      "col": 6,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "EPISODE",
+      "row": 1,
+      "col": 2,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "KALT",
+      "row": 5,
+      "col": 1,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ARRAY",
+      "row": 4,
+      "col": 5,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ABSTRAKT",
+      "row": 1,
+      "col": 17,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "FORELLEN",
+      "row": 1,
+      "col": 12,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "EINSTAND",
+      "row": 1,
+      "col": 10,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "STANGEN",
+      "row": 1,
+      "col": 4,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "MUTTER",
+      "row": 3,
+      "col": 14,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "TABU",
+      "row": 2,
+      "col": 13,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "EHEN",
+      "row": 3,
+      "col": 16,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "TREU",
+      "row": 1,
+      "col": 9,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "NAMENLOS",
+      "row": 1,
+      "col": 3,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "MASCHINE",
+      "row": 1,
+      "col": 15,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "SODA",
+      "row": 5,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    }
+  ],
+  "repeats_excluded": 239
+}
