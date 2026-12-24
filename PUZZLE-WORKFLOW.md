@@ -151,6 +151,31 @@ ATOME | Kleinste Bausteine der Materie | Teilchen aus Kern und Hülle | Gegensta
 - Element symbols are clued as symbols, e.g. FE "Eisen (chem. Zeichen)".
 - Avoid two words in one puzzle defining each other (ALT "Gegenteil von neu" next to NEU).
 
+### 3b. Fully automatic mode: choosing the clues yourself
+
+When the user asks for a puzzle without their review, skip the clue doc and choose one clue per
+word yourself, in the user's style. Analysis of their choices for 001–006 (244 clues; 41 written or
+edited by them):
+
+1. **Leave out the giveaway qualifier.** "Fluss Afrikas", not "Längster Fluss Afrikas";
+   "Kriegsgott", not "Römischer Kriegsgott"; "Reizleiter", not "Reizleiter im Körper";
+   "Cherusker", not "Cherusker (Arminius)"; "Hochschule", not "Hochschule, kurz".
+2. **Prefer the unexpected meaning.** EHE "Bevor", KANTE "Französischer Fußballspieler N’Golo …",
+   FREI "CDU-Politiker aus Baden-Württemberg (*1973)", NASEN "Vorspringende Bauelemente", TIEFE
+   "Bedeutungsgehalt", ER "Erbium (Abk.)", LASSEN "Aufgeben, aufhören".
+3. **Go one level up, to the category.** REN "Zugtier", STEIN "Baustoff", SUPPE "Vorspeise",
+   PILLEN "Arzneiform (Mz.)", AUDI "Deutscher Autohersteller", EROS "Griechische Gottheit".
+4. **Names through a known bearer.** BEN "Vorname von Schauspieler Affleck", ALICE "Publizistin …
+   Schwarzer", EGON "Vorname des DDR-Staatsoberhauptes Krenz", ANNE "Ehefrau von König
+   Heinrich VIII.: … Boleyn".
+5. **Keep the markers** "(Mz.)" and "(Abk.)"; short, mostly 1–4 words (average 17 characters),
+   occasionally one long, precise definition (HOEHE).
+6. Plain synonyms are fine for about half the words (ERNENNEN "Berufen", SITTE "Brauch"), so the
+   puzzle stays solvable; the hint word gets an ordinary clue (it is printed crossed out).
+
+Save the result as `puzzles/NNN/clues.json` and keep `clue-drafts.txt` out of it. The user may
+want the puzzle page without the solution: build it with `--input solution=0` (see step 6).
+
 ### 4. Clue doc for the user
 
 Put the drafts in a Claude Docs document so the user can choose. The pilot doc is
@@ -205,7 +230,8 @@ is fine when the user asks for it.
 scripts/build.sh
 ```
 
-This writes `puzzles/NNN/puzzle-NNN.pdf` (puzzle page and solution page), `sammlung.pdf` (all puzzles,
+This writes `puzzles/NNN/puzzle-NNN.pdf` (puzzle page and solution page), `puzzle-NNN-ohne-loesung.pdf`
+(puzzle page only), `sammlung.pdf` (all puzzles,
 then all solutions) and `sammlung-ohne-loesung.pdf` (all puzzles, no solutions). Puzzles
 without `clues.json` get placeholder text, which is for layout review only and must never be
 published. Render a page to PNG and look at it before handing PDFs over:

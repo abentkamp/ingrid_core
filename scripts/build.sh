@@ -19,6 +19,8 @@ for dir in puzzles/[0-9]*; do
   fi
   "$TYPST" compile "${args[@]}" typst/einzeln.typ "$dir/puzzle-$nr.pdf"
   echo "$dir/puzzle-$nr.pdf"
+  "$TYPST" compile "${args[@]}" --input solution=0 typst/einzeln.typ "$dir/puzzle-$nr-ohne-loesung.pdf"
+  echo "$dir/puzzle-$nr-ohne-loesung.pdf"
 done
 
 clues_csv=$(IFS=,; echo "${with_clues[*]:-}")

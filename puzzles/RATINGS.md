@@ -10,4 +10,4 @@ erzeugt mit `python3 -I scripts/puzzle-stats.py`.
 | 003 | leicht | 47 | 18 | 4.6 | 13 (11%) | 15 (13%) | SPION + N |
 | 004 | schwer | 33 | 0 | 5.9 | 29 (26%) | 17 (15%) | FASER + N |
 | 005 | schwer | 37 | 0 | 5.5 | 24 (21%) | 28 (25%) | KRISE + E |
-| 006 | – | 37 | 0 | 5.5 | 24 (21%) | 20 (18%) | KNAUR + N |
+| 006 | schwer | 37 | 0 | 5.5 | 24 (21%) | 20 (18%) | KNAUR + N |

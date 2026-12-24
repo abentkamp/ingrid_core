@@ -1,5 +1,5 @@
 // One puzzle: puzzle page, then solution page.
-// typst compile --root . --input nr=001 [--input clues=1] typst/einzeln.typ puzzles/001/puzzle-001.pdf
+// typst compile --root . --input nr=001 [--input clues=1] [--input solution=0] typst/einzeln.typ puzzles/001/puzzle-001.pdf
 #import "zkw.typ": *
 
 #let nr = sys.inputs.at("nr")
@@ -10,5 +10,8 @@
 
 #show: setup
 #puzzle-page(p, clues: clues)
-#pagebreak()
-#solution-page(p)
+// --input solution=0 leaves out the solution page.
+#if sys.inputs.at("solution", default: "1") != "0" {
+  pagebreak()
+  solution-page(p)
+}
