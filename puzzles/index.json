@@ -42,6 +42,12 @@
       "dir": "007",
       "puzzle": "/puzzles/007/puzzle.json",
       "clues": "/puzzles/007/clues.json"
+    },
+    {
+      "number": 8,
+      "dir": "008",
+      "puzzle": "/puzzles/008/puzzle.json",
+      "clues": "/puzzles/008/clues.json"
     }
   ]
 }

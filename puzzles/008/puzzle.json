@@ -1,0 +1,341 @@
+{
+  "series": "Zuordnungs-Kreuzwort",
+  "number": 8,
+  "base_seed": 1000,
+  "pattern_attempt": 3,
+  "fill_seed": 17428318241483219844,
+  "refill_round": 0,
+  "blocklist_commit": "5e7d7bd2fe2c8bb5ea9befa90581b8675154d7e5",
+  "wordlist_hash": "53ffac622bfbdfa4",
+  "words_checked": true,
+  "solution_hash": "c36c40c14ce34640",
+  "settings": {
+    "min_score": 50,
+    "short_min_score": 40,
+    "short_len": 3,
+    "max_len": 10,
+    "min_blocks": 20,
+    "max_blocks": 24,
+    "fill_tries": 30,
+    "require_crossed_two_letter_entries": true,
+    "min_entry_len": 4,
+    "two_letter_penalty": 0.0,
+    "three_letter_penalty": 0.0,
+    "min_entries": 28,
+    "max_entries": 52
+  },
+  "width": 17,
+  "height": 8,
+  "pattern": [
+    ".....#.......#.#.",
+    ".#.#....#.#......",
+    ".....#.......#.#.",
+    ".#......#.#......",
+    "....#.#..........",
+    "........#........",
+    "#.#.#.#.....#.#.#",
+    "........#........"
+  ],
+  "solution": [
+    "MODUS#BASSIST#P#K",
+    "O#A#KORB#P#PUFFER",
+    "SIGMA#ANRUFER#E#A",
+    "A#MOTIVE#E#KNEIPE",
+    "IRAN#N#HERSTELLEN",
+    "KURIOSUM#BARRIERE",
+    "#H#K#E#ETAGE#Z#L#",
+    "GEFALLEN#RENTABEL"
+  ],
+  "hint_word": {
+    "word": "DAGMAR",
+    "row": 1,
+    "col": 3,
+    "dir": "down"
+  },
+  "hint_letter": "A",
+  "revealed_count": 15,
+  "revealed": [
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      17
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      14
+    ]
+  ],
+  "across": [
+    {
+      "word": "SIGMA",
+      "row": 3,
+      "col": 1,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "GEFALLEN",
+      "row": 8,
+      "col": 1,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "MODUS",
+      "row": 1,
+      "col": 1,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "RENTABEL",
+      "row": 8,
+      "col": 10,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "KORB",
+      "row": 2,
+      "col": 5,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ETAGE",
+      "row": 7,
+      "col": 8,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "IRAN",
+      "row": 5,
+      "col": 1,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "MOTIVE",
+      "row": 4,
+      "col": 3,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "BARRIERE",
+      "row": 6,
+      "col": 10,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "KNEIPE",
+      "row": 4,
+      "col": 12,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "BASSIST",
+      "row": 1,
+      "col": 7,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "ANRUFER",
+      "row": 3,
+      "col": 7,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "KURIOSUM",
+      "row": 6,
+      "col": 1,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "PUFFER",
+      "row": 2,
+      "col": 12,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "HERSTELLEN",
+      "row": 5,
+      "col": 8,
+      "len": 10,
+      "score": 55
+    }
+  ],
+  "down": [
+    {
+      "word": "PERLE",
+      "row": 4,
+      "col": 16,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "SAGE",
+      "row": 5,
+      "col": 11,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "INSEL",
+      "row": 4,
+      "col": 6,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "BRAV",
+      "row": 1,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "MONIKA",
+      "row": 3,
+      "col": 4,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "MOSAIK",
+      "row": 1,
+      "col": 1,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "TURNER",
+      "row": 1,
+      "col": 13,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "SPUERBAR",
+      "row": 1,
+      "col": 10,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "DAGMAR",
+      "row": 1,
+      "col": 3,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "ABNEHMEN",
+      "row": 1,
+      "col": 8,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "KRAENE",
+      "row": 1,
+      "col": 17,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "SPEKTREN",
+      "row": 1,
+      "col": 12,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "ELIZA",
+      "row": 4,
+      "col": 14,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "PFEILE",
+      "row": 1,
+      "col": 15,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "RUHE",
+      "row": 5,
+      "col": 2,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "SKAT",
+      "row": 1,
+      "col": 5,
+      "len": 4,
+      "score": 50
+    }
+  ],
+  "repeats_excluded": 274
+}

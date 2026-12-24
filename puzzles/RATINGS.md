@@ -12,3 +12,4 @@ erzeugt mit `python3 -I scripts/puzzle-stats.py`.
 | 005 | schwer | 37 | 0 | 5.5 | 24 (21%) | 28 (25%) | KRISE + E |
 | 006 | schwer | 37 | 0 | 5.5 | 24 (21%) | 20 (18%) | KNAUR + N |
 | 007 | – | 35 | 0 | 5.6 | 28 (25%) | 16 (14%) | ADLER + T |
+| 008 | – | 31 | 0 | 6.1 | 36 (32%) | 15 (13%) | DAGMAR + A |
