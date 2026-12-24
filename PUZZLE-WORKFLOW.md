@@ -193,6 +193,12 @@ and refuses on a missing or double tick, an empty own clue or a word mismatch.
   draft text in place; use the text as it stands.
 - If a word has no tick or more than one, don't guess: list those words for the user.
 
+**Swapping a word by hand.** The user may ask to replace one word after choosing clues (006: INNE →
+ANNE). This is only safe when every changed letter sits in a cell that no crossing word uses; check
+that first. Then edit `puzzle.json` (entry word, `solution` row, `solution_hash`), record the change
+under `manual_edits`, and give the new word its clue in `clues.json`. A repeat from another puzzle
+is fine when the user asks for it.
+
 ### 6. Build the PDFs
 
 ```bash

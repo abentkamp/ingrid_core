@@ -8,7 +8,7 @@
   "blocklist_commit": "a0e5a623c2e393dc22101e104da4afcfea9e57ab+dirty",
   "wordlist_hash": "27110ee66eaf0fc7",
   "words_checked": true,
-  "solution_hash": "552bca071c784f7b",
+  "solution_hash": "6f47487153b64cf3",
   "settings": {
     "min_score": 50,
     "short_min_score": 40,
@@ -44,7 +44,7 @@
     "ANREGEN#GEHEIMNIS",
     "KNAUR#TIERE#KANTE",
     "#E#TAGE#NERV#NETT",
-    "ENKEL#NOTIZ#INNE#"
+    "ENKEL#NOTIZ#ANNE#"
   ],
   "hint_word": {
     "word": "KNAUR",
@@ -264,7 +264,7 @@
       "score": 50
     },
     {
-      "word": "INNE",
+      "word": "ANNE",
       "row": 8,
       "col": 13,
       "len": 4,
@@ -402,5 +402,15 @@
   "repeats_excluded": 203,
   "excluded": [
     "RASSEN"
+  ],
+  "manual_edits": [
+    {
+      "from": "INNE",
+      "to": "ANNE",
+      "row": 8,
+      "col": 13,
+      "dir": "across",
+      "reason": "User's choice; ANNE also appears in 004 (accepted)."
+    }
   ]
 }

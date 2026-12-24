@@ -16,7 +16,7 @@ ENKEL | Kindeskind | Großmutters Liebling | Nachfahre
 REAL | Wirklich | Tatsächlich | Spanische Münze (hist.)
 KARG | Ärmlich, dürftig | Mager (Boden) | Spärlich
 NOTIZ | Vermerk | Aufzeichnung | … nehmen von etwas
-INNE | … haben (besitzen) | … halten (stocken) | … sein (bewusst sein)
+ANNE | Frauenname | … Frank | Ehefrau von König Heinrich VIII.: … Boleyn
 NERV | Reizleiter im Körper | Den … treffen | Mut, Kaltblütigkeit
 BENENNEN | Einen Namen geben | Bezeichnen | Aufzählen
 TANNE | Nadelbaum | Weihnachtsbaum | Schwarzwald-Baum
