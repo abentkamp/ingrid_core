@@ -168,7 +168,7 @@ edited by them):
 4. **Names through a known bearer.** BEN "Vorname von Schauspieler Affleck", ALICE "Publizistin …
    Schwarzer", EGON "Vorname des DDR-Staatsoberhauptes Krenz", ANNE "Ehefrau von König
    Heinrich VIII.: … Boleyn".
-5. **Keep the markers** "(Mz.)" and "(Abk.)"; short, mostly 1–4 words (average 17 characters),
+5. **Keep the markers** "(Mz.)" and "(Abk.)", and regional ones in Duden's form ("(südd.)", "(österr.)", "(schweiz.)"); short, mostly 1–4 words (average 17 characters),
    occasionally one long, precise definition (HOEHE).
 6. Plain synonyms are fine for about half the words (ERNENNEN "Berufen", SITTE "Brauch"), so the
    puzzle stays solvable; the hint word gets an ordinary clue (it is printed crossed out).
