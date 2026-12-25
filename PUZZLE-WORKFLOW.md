@@ -276,3 +276,33 @@ push. `Cargo.lock` is tracked on purpose (reproducible fills).
 - `zkw index`: rebuild `puzzles/index.json`.
 - `cargo test --release`: library and `zkw` tests, including golden seed values. If a seed test
   fails, existing puzzles would no longer reproduce; don't change the seed derivation.
+
+## English puzzles ("Placement Crossword", since 2026-12)
+
+Separate series in `puzzles-en/`, with its own word files in `wordlists-en/`:
+
+- `top_english_words_lower_50000.txt`: frequency list from david47k/top-english-wordlists.
+  `python3 -I scripts/english-wordlist.py` turns it into `wordlist-en.txt` (`WORD;SCORE`: top
+  5,000 → 60, up to 20,000 → 55, rest → 50; entries with non-letters dropped).
+- `blocklist-en.txt`, `approved-en.txt`: like the German lists. `extra-en.txt` does not exist on
+  purpose, so the German element names are not merged in.
+- `--min-score 55` (top 20,000 words, about 16,000 of 4–10 letters): the full 50,000 list fills
+  easily but brings in obscure words (AEDES, SCLERA, …). The 10,000 list was too small: 0 of 8
+  grids without short words filled.
+
+```bash
+E="--wordlist wordlists-en/wordlist-en.txt --blocklist wordlists-en/blocklist-en.txt \
+   --approved wordlists-en/approved-en.txt --extra-words wordlists-en/extra-en.txt --min-score 55"
+./target/release/zkw generate --seed 3000 --start N --count 1 --out puzzles-en \
+   --series "Placement Crossword" --lang en $E
+./target/release/zkw unchecked puzzles-en/NNN --blocklist wordlists-en/blocklist-en.txt --approved wordlists-en/approved-en.txt
+./target/release/zkw refill puzzles-en/NNN $E
+```
+
+Word rules: for the first English puzzle the user allowed some comparatives, past tenses and
+participles. Still rejected: fragments and prefixes (INTRA, PROTO), foreign words (ZEIT, ESPRIT),
+obscure abbreviations, Roman numerals, very technical terms in easy puzzles (MUCOSA, UREA). The list
+contains many fragments, so expect around 15–20 refill rounds at first; the blocklist shortens that.
+`puzzle.json` carries `"lang": "en"`, which switches the PDF to English labels; `build.sh` writes
+`puzzle-NNN.pdf` and `puzzle-NNN-without-solution.pdf` there.
+

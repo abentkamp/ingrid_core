@@ -1,0 +1,315 @@
+# English words that break the rules (same rules as German: base forms, plurals, names and
+# abbreviations allowed; other inflected forms not). One per line, "# reason".
+CIR       # not a word
+EXCEEDS   # 3rd person
+EXTENDS   # 3rd person
+HEAVIER   # comparative
+NEGROES   # outdated, offensive
+NEO       # prefix only
+RAN       # past tense
+RESPONDS  # 3rd person
+ROTATING  # participle
+TRACED    # past tense
+AVERAGED  # past tense
+DE        # name particle only
+DEL       # name particle only
+DISPOSED  # participle
+ENACTED   # past tense
+EST       # obscure abbreviation
+EXISTS    # 3rd person
+HEARD     # past tense
+IST       # not a word
+LN        # not a word
+NAT       # not a word
+VAR       # not a word
+ALIGNED   # participle
+ARE       # conjugated (be)
+ASSUMED   # past tense
+DU        # not English
+EXAMINED  # past tense
+HELPED    # past tense
+SCI       # not a word
+SER       # not a word
+UTILIZED  # past tense
+ARISES    # 3rd person
+ME        # pronoun, object case
+RESTORED  # past tense
+TREATED   # past tense
+VE        # not a word
+DEI       # not English
+DETECTED  # past tense
+DID       # past tense
+MSS       # not a word
+RES       # not a word
+RESISTED  # past tense
+STARTED   # past tense
+TA        # not a word
+TIED      # past tense
+XVI       # Roman numeral
+ZUR       # not English
+CAL       # not a word
+CROSSED   # past tense
+INTRA     # prefix only
+LES       # not English
+LOS       # not English
+NG        # not a word
+APPEALED  # past tense
+DES       # not English
+ENCLOSED  # participle
+EYED      # past tense
+NOS       # not a word
+PT        # obscure abbreviation
+TEL       # obscure abbreviation
+AMER      # not a word
+COL       # obscure abbreviation
+CRUSHED   # past tense
+DOS       # not a word
+IS        # conjugated (be)
+IX        # Roman numeral
+AM        # conjugated (be)
+BIS       # not English
+CAME      # past tense
+CI        # not a word
+LIT       # past tense
+SMALLEST  # superlative
+LOWEST    # superlative
+TR        # not a word
+# Two-letter entries that are neither words nor common abbreviations (bulk check):
+AA        # not a word
+AB        # not a word
+AC        # not a word
+AG        # not a word
+AL        # not a word
+AP        # not a word
+AR        # not a word
+AU        # not a word
+AV        # not a word
+BA        # not a word
+BI        # not a word
+BR        # not a word
+CA        # not a word
+CC        # not a word
+CD        # not a word
+CE        # not a word
+CF        # not a word
+CH        # not a word
+CL        # not a word
+CM        # not a word
+CO        # not a word
+CP        # not a word
+CR        # not a word
+CS        # not a word
+CU        # not a word
+DA        # not a word
+DB        # not a word
+DC        # not a word
+DI        # not a word
+DL        # not a word
+EC        # not a word
+ED        # not a word
+EL        # not a word
+EM        # not a word
+EN        # not a word
+EQ        # not a word
+ER        # not a word
+ES        # not a word
+EX        # not a word
+FA        # not a word
+FE        # not a word
+FF        # not a word
+FI        # not a word
+FL        # not a word
+FR        # not a word
+FT        # not a word
+GA        # not a word
+GM        # not a word
+HO        # not a word
+HR        # not a word
+HZ        # not a word
+IA        # not a word
+ID        # not a word
+II        # not a word
+IL        # not a word
+IM        # not a word
+IP        # not a word
+IR        # not a word
+IV        # not a word
+JA        # not a word
+JE        # not a word
+JO        # not a word
+JR        # not a word
+KG        # not a word
+KM        # not a word
+LA        # not a word
+LB        # not a word
+LE        # not a word
+LF        # not a word
+LI        # not a word
+LL        # not a word
+LT        # not a word
+MC        # not a word
+MD        # not a word
+MG        # not a word
+MI        # not a word
+ML        # not a word
+MM        # not a word
+MN        # not a word
+MO        # not a word
+MT        # not a word
+MY        # not a word
+NA        # not a word
+NI        # not a word
+NJ        # not a word
+NM        # not a word
+NS        # not a word
+NT        # not a word
+NY        # not a word
+OL        # not a word
+OP        # not a word
+OS        # not a word
+OT        # not a word
+OU        # not a word
+PH        # not a word
+PI        # not a word
+PL        # not a word
+PM        # not a word
+PO        # not a word
+PP        # not a word
+PR        # not a word
+PS        # not a word
+RA        # not a word
+RD        # not a word
+RE        # not a word
+RS        # not a word
+RT        # not a word
+SA        # not a word
+SC        # not a word
+SI        # not a word
+SP        # not a word
+SS        # not a word
+ST        # not a word
+SU        # not a word
+TC        # not a word
+TE        # not a word
+TH        # not a word
+TI        # not a word
+TU        # not a word
+UM        # not a word
+UT        # not a word
+VA        # not a word
+VI        # not a word
+VS        # not a word
+WA        # not a word
+XI        # not a word
+XV        # not a word
+XX        # not a word
+YA        # not a word
+ZU        # not a word
+ASSUMES   # 3rd person
+EXISTED   # past tense
+INCLUDES  # 3rd person
+LISTENED  # past tense
+ORIENTED  # participle
+TARGETED  # past tense
+KEPT      # past tense
+SAT       # past tense
+RUNNING   # participle
+ITS       # possessive form of it
+AUX       # not a word
+ING       # suffix only
+INS       # not a word
+INT       # not a word
+QUO       # only in status quo
+ARRESTED  # past tense
+CLIN      # not a word
+DEM       # not a word
+MID       # prefix
+REMOVING  # participle
+THO       # not a word
+TWISTED   # past tense
+VERSA     # only in vice versa
+MARRIES   # 3rd person
+PASSED    # past tense
+PASSIM    # Latin
+SAFER     # comparative
+SESS      # not a word
+TERRA     # Latin, only in terra firma
+TESTED    # past tense
+ASSESSED  # past tense
+HARASSED  # past tense
+INTER     # rare verb
+LONGER    # comparative
+LOSES     # 3rd person
+PEELED    # past tense
+PRIORI    # only in a priori
+SABHA     # not English
+SEES      # 3rd person
+SHRI      # not English
+SPREADING # participle
+ACCESSED  # past tense
+AFFIRMING # participle
+ASSISTED  # past tense
+BASED     # participle
+MOLDED    # past tense
+MULTI     # prefix
+TEASING   # participle
+ACTIN     # obscure (protein)
+AGREED    # past tense
+TAPPING   # participle
+THER      # not a word
+APPL      # not a word
+ASSERTED  # past tense
+MOUNTED   # past tense
+UNDERWENT # past tense
+ACTA      # Latin
+DESERVES  # 3rd person
+PINNED    # past tense
+PLEADING  # participle
+THREATENS # 3rd person
+ATTACKING # participle
+EINEM     # German
+INSISTED  # past tense
+LAID      # past tense
+LESSENED  # past tense
+DELETING  # participle
+FACIE     # only in prima facie
+RETORTED  # past tense
+SENT      # past tense
+SOFTENED  # past tense
+SORTED    # past tense
+XXIII     # Roman numeral
+ESPRIT    # French
+NESS      # rare (headland)
+REPLACES  # 3rd person
+RESENTED  # past tense
+WEAKER    # comparative
+WONT      # reads as won't
+CITED     # past tense
+MASTERED  # past tense
+PAVED     # past tense
+RIDDEN    # participle
+SLIDING   # participle
+USED      # past tense
+ASTM      # not a word
+BRAGG     # obscure name
+CHEM      # not a word
+PROC      # not a word
+REPLACED  # past tense
+VERLAG    # German
+AVANT     # French
+ZEIT      # German
+NACL      # chemical formula
+SHIH      # not a word
+DELLE     # Italian
+INDO      # prefix
+AVIV      # only in Tel Aviv
+UNIV      # abbreviation fragment
+BADE      # archaic, too obscure
+SEPTAL    # too technical
+SOLUTE    # too technical
+DIESE     # German
+ETRE      # French
+UREA      # too technical
+CYSTIC    # too technical
+MUCOSA    # too technical
+PROTO     # prefix

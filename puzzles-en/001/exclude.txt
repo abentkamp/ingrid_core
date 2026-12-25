@@ -1,0 +1,3 @@
+# Only excluded for this puzzle
+SHOES     # SHOE was in the same grid (variant)
+STRESSES  # STRESSED was in the same grid (variant)

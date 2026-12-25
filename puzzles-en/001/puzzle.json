@@ -1,0 +1,372 @@
+{
+  "series": "Placement Crossword",
+  "lang": "en",
+  "number": 1,
+  "base_seed": 3000,
+  "pattern_attempt": 4,
+  "fill_seed": 8406818171374496311,
+  "refill_round": 19,
+  "blocklist_commit": null,
+  "wordlist_hash": "b47465733d56a607",
+  "words_checked": true,
+  "solution_hash": "9a51efb7aa495640",
+  "settings": {
+    "min_score": 55,
+    "short_min_score": 40,
+    "short_len": 3,
+    "max_len": 10,
+    "min_blocks": 20,
+    "max_blocks": 24,
+    "fill_tries": 30,
+    "require_crossed_two_letter_entries": true,
+    "width": 17,
+    "height": 8,
+    "min_entry_len": 4,
+    "two_letter_penalty": 0.0,
+    "three_letter_penalty": 0.0,
+    "min_entries": 28,
+    "max_entries": 52
+  },
+  "width": 17,
+  "height": 8,
+  "pattern": [
+    "#.#....#.#.......",
+    "......#.....#.#.#",
+    "#.#......#.......",
+    "......#.........#",
+    ".#......#........",
+    "....#.....#......",
+    ".#......#......#.",
+    "....#.....#.#...."
+  ],
+  "solution": [
+    "#W#HTML#A#ABOLISH",
+    "MALAYA#SLOPE#I#P#",
+    "#L#SPRUCE#PLASTIC",
+    "SLATER#EXPLOITED#",
+    "T#RESIGN#RENDERED",
+    "AXON#ARENA#GENERA",
+    "N#MEAGER#THESES#V",
+    "DEAD#EGYPT#D#RARE"
+  ],
+  "hint_word": {
+    "word": "ABOLISH",
+    "row": 1,
+    "col": 11,
+    "dir": "across"
+  },
+  "hint_letter": "L",
+  "revealed_count": 14,
+  "revealed": [
+    [
+      1,
+      7
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      1,
+      12
+    ],
+    [
+      1,
+      13
+    ],
+    [
+      1,
+      14
+    ],
+    [
+      1,
+      15
+    ],
+    [
+      1,
+      16
+    ],
+    [
+      1,
+      17
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      9
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      11
+    ]
+  ],
+  "across": [
+    {
+      "word": "RARE",
+      "row": 8,
+      "col": 14,
+      "len": 4,
+      "score": 60
+    },
+    {
+      "word": "SLOPE",
+      "row": 2,
+      "col": 8,
+      "len": 5,
+      "score": 60
+    },
+    {
+      "word": "MALAYA",
+      "row": 2,
+      "col": 1,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "DEAD",
+      "row": 8,
+      "col": 1,
+      "len": 4,
+      "score": 60
+    },
+    {
+      "word": "SLATER",
+      "row": 4,
+      "col": 1,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "SPRUCE",
+      "row": 3,
+      "col": 4,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "ARENA",
+      "row": 6,
+      "col": 6,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "ABOLISH",
+      "row": 1,
+      "col": 11,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "EGYPT",
+      "row": 8,
+      "col": 6,
+      "len": 5,
+      "score": 60
+    },
+    {
+      "word": "AXON",
+      "row": 6,
+      "col": 1,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "RENDERED",
+      "row": 5,
+      "col": 10,
+      "len": 8,
+      "score": 60
+    },
+    {
+      "word": "EXPLOITED",
+      "row": 4,
+      "col": 8,
+      "len": 9,
+      "score": 55
+    },
+    {
+      "word": "THESES",
+      "row": 7,
+      "col": 10,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "MEAGER",
+      "row": 7,
+      "col": 3,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "HTML",
+      "row": 1,
+      "col": 4,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "RESIGN",
+      "row": 5,
+      "col": 3,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "GENERA",
+      "row": 6,
+      "col": 12,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "PLASTIC",
+      "row": 3,
+      "col": 11,
+      "len": 7,
+      "score": 60
+    }
+  ],
+  "down": [
+    {
+      "word": "AIDES",
+      "row": 3,
+      "col": 13,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "STAND",
+      "row": 4,
+      "col": 1,
+      "len": 5,
+      "score": 60
+    },
+    {
+      "word": "ALEX",
+      "row": 1,
+      "col": 9,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "WALL",
+      "row": 1,
+      "col": 2,
+      "len": 4,
+      "score": 60
+    },
+    {
+      "word": "BELONGED",
+      "row": 1,
+      "col": 12,
+      "len": 8,
+      "score": 60
+    },
+    {
+      "word": "TERESA",
+      "row": 3,
+      "col": 15,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "SCENERY",
+      "row": 2,
+      "col": 8,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "GREG",
+      "row": 5,
+      "col": 7,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "AROMA",
+      "row": 4,
+      "col": 3,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "MARRIAGE",
+      "row": 1,
+      "col": 6,
+      "len": 8,
+      "score": 60
+    },
+    {
+      "word": "APPLE",
+      "row": 1,
+      "col": 11,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "TYPES",
+      "row": 1,
+      "col": 5,
+      "len": 5,
+      "score": 60
+    },
+    {
+      "word": "LISTENER",
+      "row": 1,
+      "col": 14,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "SPIDER",
+      "row": 1,
+      "col": 16,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "DAVE",
+      "row": 5,
+      "col": 17,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "PRATT",
+      "row": 4,
+      "col": 10,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "HASTENED",
+      "row": 1,
+      "col": 4,
+      "len": 8,
+      "score": 55
+    }
+  ],
+  "repeats_excluded": 0,
+  "excluded": [
+    "SHOES",
+    "STRESSES"
+  ]
+}

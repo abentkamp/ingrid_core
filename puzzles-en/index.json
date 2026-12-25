@@ -1,0 +1,11 @@
+{
+  "series": "Zuordnungs-Kreuzwort",
+  "puzzles": [
+    {
+      "number": 1,
+      "dir": "001",
+      "puzzle": "/puzzles-en/001/puzzle.json",
+      "clues": "/puzzles-en/001/clues.json"
+    }
+  ]
+}
