@@ -184,6 +184,11 @@ edited by them):
 6. Plain synonyms are fine for about half the words (ERNENNEN "Berufen", SITTE "Brauch"), so the
    puzzle stays solvable; the hint word gets an ordinary clue (it is printed crossed out).
 
+7. **Large grids (16 × 16) get slightly easier clues** (user's request after 010): twice as many
+   words make the puzzle harder already. Keep the qualifier ("Römischer Kaiser", not "Kaiser"),
+   prefer the common meaning over the unusual one ("Wasserstellen in der Wüste", not "Ruhepole"),
+   and use unexpected meanings only for a few words.
+
 Save the result as `puzzles/NNN/clues.json` and keep `clue-drafts.txt` out of it. The user may
 want the puzzle page without the solution: build it with `--input solution=0` (see step 6).
 

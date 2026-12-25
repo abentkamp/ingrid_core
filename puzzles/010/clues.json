@@ -1,5 +1,5 @@
 {
-  "source": "Automatisch gewählt (Claude), im Stil der Nutzerin/des Nutzers; siehe PUZZLE-WORKFLOW.md 3b.",
+  "source": "Automatisch gewählt (Claude), im Stil der Nutzerin/des Nutzers; siehe PUZZLE-WORKFLOW.md 3b. Für 16 × 16 bewusst etwas leichter (Wunsch nach Nr. 010).",
   "across": [
     {
       "word": "KAMIN",
@@ -19,15 +19,15 @@
     },
     {
       "word": "LIMES",
-      "clue": "Grenzwall"
+      "clue": "Römischer Grenzwall"
     },
     {
       "word": "HALS",
-      "clue": "Flaschenteil"
+      "clue": "Verbindet Kopf und Rumpf"
     },
     {
       "word": "OASEN",
-      "clue": "Ruhepole (Mz.)"
+      "clue": "Wasserstellen in der Wüste"
     },
     {
       "word": "LEDS",
@@ -39,7 +39,7 @@
     },
     {
       "word": "OPEL",
-      "clue": "Deutsche Automarke"
+      "clue": "Automarke aus Rüsselsheim"
     },
     {
       "word": "RESTE",
@@ -55,7 +55,7 @@
     },
     {
       "word": "ZETA",
-      "clue": "Griechischer Buchstabe"
+      "clue": "Sechster griechischer Buchstabe"
     },
     {
       "word": "ESSZIMMER",
@@ -71,7 +71,7 @@
     },
     {
       "word": "LESEN",
-      "clue": "Trauben ernten"
+      "clue": "Einen Text erfassen"
     },
     {
       "word": "PECH",
@@ -79,7 +79,7 @@
     },
     {
       "word": "EINHEIT",
-      "clue": "Truppenteil"
+      "clue": "Tag der Deutschen …"
     },
     {
       "word": "UMSO",
@@ -87,7 +87,7 @@
     },
     {
       "word": "NERO",
-      "clue": "Kaiser"
+      "clue": "Römischer Kaiser"
     },
     {
       "word": "DISKETTE",
@@ -95,19 +95,19 @@
     },
     {
       "word": "FIGUR",
-      "clue": "Spielstein"
+      "clue": "Gestalt, Körperform"
     },
     {
       "word": "GRAZ",
-      "clue": "Österreichische Stadt"
+      "clue": "Hauptstadt der Steiermark"
     },
     {
       "word": "TUERMEN",
-      "clue": "Abhauen (ugs.)"
+      "clue": "Hoch aufschichten"
     },
     {
       "word": "TRIAS",
-      "clue": "Erdzeitalter"
+      "clue": "Erdzeitalter vor dem Jura"
     },
     {
       "word": "PEST",
@@ -119,11 +119,11 @@
     },
     {
       "word": "LIDO",
-      "clue": "Badestrand"
+      "clue": "Badestrand bei Venedig"
     },
     {
       "word": "GESANG",
-      "clue": "Kapitel eines Epos"
+      "clue": "Das Singen"
     },
     {
       "word": "MILIZEN",
@@ -141,7 +141,7 @@
   "down": [
     {
       "word": "STAETTE",
-      "clue": "Ort"
+      "clue": "Ort, Platz"
     },
     {
       "word": "DECKNAMEN",
@@ -153,7 +153,7 @@
     },
     {
       "word": "IMAGE",
-      "clue": "Ansehen"
+      "clue": "Ruf, Ansehen"
     },
     {
       "word": "NATO",
@@ -173,11 +173,11 @@
     },
     {
       "word": "TIROL",
-      "clue": "Alpenregion"
+      "clue": "Österreichisches Bundesland"
     },
     {
       "word": "NIERE",
-      "clue": "Filterorgan"
+      "clue": "Harnorgan"
     },
     {
       "word": "HEIKO",
@@ -209,7 +209,7 @@
     },
     {
       "word": "LIPPE",
-      "clue": "Nebenfluss des Rheins"
+      "clue": "Mundrand"
     },
     {
       "word": "LEMMA",
@@ -221,11 +221,11 @@
     },
     {
       "word": "GROS",
-      "clue": "Mehrheit"
+      "clue": "Der größte Teil"
     },
     {
       "word": "ERSTENS",
-      "clue": "Zunächst"
+      "clue": "An erster Stelle"
     },
     {
       "word": "ATOM",
@@ -233,7 +233,7 @@
     },
     {
       "word": "ISIS",
-      "clue": "Göttin"
+      "clue": "Ägyptische Göttin"
     },
     {
       "word": "LENNON",
@@ -241,19 +241,19 @@
     },
     {
       "word": "GESTEINE",
-      "clue": "Mineralgemenge (Mz.)"
+      "clue": "Felsarten (Mz.)"
     },
     {
       "word": "RIND",
-      "clue": "Nutztier"
+      "clue": "Kuh oder Ochse"
     },
     {
       "word": "MESSEN",
-      "clue": "Ausstellungen (Mz.)"
+      "clue": "Maß nehmen"
     },
     {
       "word": "FREIZEIT",
-      "clue": "Feierabend"
+      "clue": "Zeit für Hobbys"
     },
     {
       "word": "DUENE",
@@ -265,7 +265,7 @@
     },
     {
       "word": "ARKANSAS",
-      "clue": "US-Bundesstaat"
+      "clue": "US-Bundesstaat (Little Rock)"
     }
   ]
 }
