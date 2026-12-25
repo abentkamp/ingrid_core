@@ -141,6 +141,10 @@ struct FillOpts {
     /// Maximum entry length
     #[arg(long, default_value_t = 10)]
     max_len: usize,
+    /// The pre-filled letter is picked at random from this many most frequent letters
+    /// (1 = always the most frequent letter, for easy puzzles)
+    #[arg(long, default_value_t = 4)]
+    hint_letters: usize,
     /// Series name printed in the title
     #[arg(long, default_value = SERIES)]
     series: String,
@@ -535,7 +539,7 @@ struct Hints {
     revealed: BTreeSet<(usize, usize)>,
 }
 
-fn choose_hints(fill: &Fill, seed: u64) -> Result<Hints> {
+fn choose_hints(fill: &Fill, seed: u64, top_letters: usize) -> Result<Hints> {
     let mut rng = SmallRng::seed_from_u64(seed);
 
     let candidates: Vec<usize> = (0..fill.entries.len())
@@ -554,7 +558,7 @@ fn choose_hints(fill: &Fill, seed: u64) -> Result<Hints> {
     }
     let mut by_frequency: Vec<(char, u32)> = counts.into_iter().collect();
     by_frequency.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
-    let top: Vec<char> = by_frequency.iter().take(4).map(|&(ch, _)| ch).collect();
+    let top: Vec<char> = by_frequency.iter().take(top_letters.max(1)).map(|&(ch, _)| ch).collect();
     let letter = *top.choose(&mut rng).unwrap();
 
     let mut revealed: BTreeSet<(usize, usize)> = fill.entries[word].cells().into_iter().collect();
@@ -591,6 +595,7 @@ fn puzzle_json(
     let hints = choose_hints(
         fill,
         derive_seed(meta.base_seed, meta.number, STREAM_HINTS, meta.pattern_attempt),
+        opts.hint_letters,
     )?;
     let hint_entry = &fill.entries[hints.word];
 
@@ -635,6 +640,7 @@ fn puzzle_json(
             "max_blocks": opts.max_blocks,
             "fill_tries": opts.fill_tries,
             "require_crossed_two_letter_entries": true,
+            "hint_letters": opts.hint_letters,
             "width": opts.width,
             "height": opts.height,
             "min_entry_len": opts.min_entry_len,

@@ -312,4 +312,6 @@ and more black squares (`--min-blocks 26 --max-blocks 32 --min-entries 22 --max-
 Measured on 8 patterns: 2 filled with the top 5,000 (a failure costs only milliseconds, so trying
 more patterns is cheap), 7 with the top 10,000 (`--min-score 60`). Clues: plain everyday
 definitions or fill-in phrases.
+Easy puzzles also pre-fill the most common letter (`--hint-letters 1`; the German default 4 picks
+at random among the four most frequent).
 

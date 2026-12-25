@@ -25,7 +25,8 @@
     "two_letter_penalty": 0.0,
     "three_letter_penalty": 0.0,
     "min_entries": 22,
-    "max_entries": 52
+    "max_entries": 52,
+    "hint_letters": 1
   },
   "width": 17,
   "height": 8,
@@ -55,8 +56,8 @@
     "col": 8,
     "dir": "down"
   },
-  "hint_letter": "N",
-  "revealed_count": 18,
+  "hint_letter": "I",
+  "revealed_count": 19,
   "revealed": [
     [
       1,
@@ -64,67 +65,71 @@
     ],
     [
       1,
-      11
-    ],
-    [
-      2,
-      8
-    ],
-    [
-      2,
-      9
-    ],
-    [
-      2,
       17
     ],
     [
+      2,
+      8
+    ],
+    [
+      2,
+      16
+    ],
+    [
       3,
       8
     ],
     [
       3,
-      13
+      10
     ],
     [
       4,
-      1
+      3
     ],
     [
       4,
-      7
+      6
     ],
     [
       4,
       8
+    ],
+    [
+      4,
+      15
     ],
     [
       5,
       8
     ],
     [
-      6,
-      8
-    ],
-    [
-      6,
+      5,
       9
     ],
     [
-      6,
+      5,
       17
     ],
     [
+      6,
+      8
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      6,
+      15
+    ],
+    [
       7,
-      4
+      3
     ],
     [
       7,
       8
-    ],
-    [
-      8,
-      5
     ],
     [
       8,
@@ -352,5 +357,13 @@
       "score": 65
     }
   ],
-  "repeats_excluded": 35
+  "repeats_excluded": 35,
+  "manual_edits": [
+    {
+      "change": "hint letter",
+      "from": "N",
+      "to": "I",
+      "reason": "User: use the most common letter for pre-fills (easy puzzles)."
+    }
+  ]
 }
