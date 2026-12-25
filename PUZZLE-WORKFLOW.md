@@ -102,6 +102,17 @@ typst/                     PDF templates
   a few minutes. Run long batches in the background.
 - `generate` refuses to overwrite an existing puzzle directory unless you pass `--force`.
 
+**Square 16 × 16 grids** (since 010):
+
+```bash
+./target/release/zkw generate --seed 1000 --start N --count 1 --width 16 --height 16 \
+  --min-blocks 46 --max-blocks 52 --min-entries 50 --max-entries 100
+```
+
+Measured on 10 patterns each: with 38–44 blocks (16%, as in 17 × 8) none filled; with 46–52
+blocks (19%) 6 of 10 filled, median 12 s per puzzle, 60–74 words. The PDF puts the grid on page 1
+(cells scaled to the page width) and the clues on page 2.
+
 ### 2. Word check (loop until clean)
 
 ```bash

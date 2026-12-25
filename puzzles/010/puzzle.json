@@ -7,7 +7,7 @@
   "refill_round": 0,
   "blocklist_commit": "5e7d7bd2fe2c8bb5ea9befa90581b8675154d7e5",
   "wordlist_hash": "e97fb9a48302bbc5",
-  "words_checked": false,
+  "words_checked": true,
   "solution_hash": "5179202104de19b2",
   "settings": {
     "min_score": 50,
