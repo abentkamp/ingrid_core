@@ -76,57 +76,69 @@
 
 // One direction's clues as a single column under its heading. The hint word's clue is struck
 // through, as if a solver had already filled it in.
-#let clue-list(title, texts, struck: none) = {
-  block(below: 3mm, text(weight: "bold", size: 11pt, title))
-  set par(leading: 0.45em, hanging-indent: 3mm)
-  texts
-    .enumerate()
-    .map(((i, t)) => block(
-      above: 0pt,
-      below: 1.6mm,
-      breakable: false,
-      // Dash in its own column, so wrapped lines align with the text.
-      grid(
-        columns: (auto, 1fr),
-        column-gutter: 0.3em,
-        if i == struck { strike(stroke: 0.8pt)[–] } else [–],
-        if i == struck { strike(stroke: 0.8pt, t) } else { t },
-      ),
-    ))
-    .join()
+// One direction's clues under its heading. `sub: 2` splits them into two narrow sub-columns
+// (used for large grids, so everything fits on one page).
+#let clue-list(title, texts, struck: none, sub: 1, gap: 1.6mm) = {
+  block(below: 2.5mm, text(weight: "bold", size: 11pt, title))
+  set par(leading: 0.45em)
+  let item(i, t) = block(
+    above: 0pt,
+    below: gap,
+    breakable: false,
+    // Dash in its own column, so wrapped lines align with the text.
+    grid(
+      columns: (auto, 1fr),
+      column-gutter: 0.3em,
+      if i == struck { strike(stroke: 0.8pt)[–] } else [–],
+      if i == struck { strike(stroke: 0.8pt, t) } else { t },
+    ),
+  )
+  let items = texts.enumerate().map(((i, t)) => item(i, t))
+  if sub == 1 {
+    items.join()
+  } else {
+    let half = calc.ceil(items.len() / 2)
+    grid(
+      columns: (1fr, 1fr),
+      column-gutter: 4mm,
+      items.slice(0, half).join(), items.slice(half).join(),
+    )
+  }
 }
 
 // Cell size for a grid: 10 mm for the classic 17 columns, smaller for wider grids, so the grid
 // always fits the 170 mm text width.
 #let auto-cell(p, max: 10mm) = calc.min(max, 170mm / p.width)
 
-#let clue-columns(p, clues) = grid(
+#let clue-columns(p, clues, sub: 1, gap: 1.6mm) = grid(
   // Waagerecht on the left, Senkrecht on the right.
   columns: (1fr, 1fr),
   column-gutter: 8mm,
-  clue-list("Waagerecht", clue-texts(p, clues, "across"), struck: hint-index(p, "across")),
-  clue-list("Senkrecht", clue-texts(p, clues, "down"), struck: hint-index(p, "down")),
+  clue-list("Waagerecht", clue-texts(p, clues, "across"), struck: hint-index(p, "across"), sub: sub, gap: gap),
+  clue-list("Senkrecht", clue-texts(p, clues, "down"), struck: hint-index(p, "down"), sub: sub, gap: gap),
 )
 
 #let puzzle-page(p, clues: none, cell: auto) = {
-  let cell = if cell == auto { auto-cell(p) } else { cell }
+  // Large grids (e.g. 16 × 16): smaller cells and four narrow clue columns at 9 pt, so grid
+  // and clues share one page.
+  let large = p.height > 10
+  let cell = if cell != auto { cell } else if large { calc.min(9.5mm, 170mm / p.width) } else { auto-cell(p) }
   align(center, text(size: 18pt, weight: "bold", [#p.series Nr. #nr-text(p)]))
   v(1mm)
   align(center, text(size: 9.5pt, style: "italic", [
     Finden Sie die Lösungswörter zu den Hinweisen und finden Sie die passende Stelle im Gitter,
     um diese einzutragen.
   ]))
-  v(4mm)
+  v(if large { 3mm } else { 4mm })
   align(center, puzzle-grid(p, cell: cell))
-  // A tall grid (e.g. 16 × 16) leaves no room for the clues: they go on the next page.
-  if p.height * cell > 110mm {
-    pagebreak()
-    align(center, text(size: 13pt, weight: "bold", [Hinweise zu Nr. #nr-text(p)]))
-    v(4mm)
+  if large {
+    v(5mm)
+    set text(size: 9pt)
+    clue-columns(p, clues, sub: 2, gap: 1.1mm)
   } else {
     v(7mm)
+    clue-columns(p, clues)
   }
-  clue-columns(p, clues)
 }
 
 #let solution-block(p, cell: auto) = {

@@ -110,8 +110,8 @@ typst/                     PDF templates
 ```
 
 Measured on 10 patterns each: with 38–44 blocks (16%, as in 17 × 8) none filled; with 46–52
-blocks (19%) 6 of 10 filled, median 12 s per puzzle, 60–74 words. The PDF puts the grid on page 1
-(cells scaled to the page width) and the clues on page 2.
+blocks (19%) 6 of 10 filled, median 12 s per puzzle, 60–74 words. The PDF fits grid and clues on one page:
+9.5 mm cells and four narrow clue columns at 9 pt (two per direction).
 
 ### 2. Word check (loop until clean)
 
