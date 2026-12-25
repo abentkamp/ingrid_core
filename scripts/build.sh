@@ -23,6 +23,18 @@ for dir in puzzles/[0-9]*; do
   echo "$dir/puzzle-$nr-ohne-loesung.pdf"
 done
 
+# English puzzles (puzzles-en/): single PDFs only.
+for dir in puzzles-en/[0-9]*; do
+  [ -f "$dir/puzzle.json" ] || continue
+  nr=$(basename "$dir")
+  args=(--root . --input "nr=$nr" --input dir=puzzles-en)
+  [ -f "$dir/clues.json" ] && args+=(--input clues=1)
+  "$TYPST" compile "${args[@]}" typst/einzeln.typ "$dir/puzzle-$nr.pdf"
+  echo "$dir/puzzle-$nr.pdf"
+  "$TYPST" compile "${args[@]}" --input solution=0 typst/einzeln.typ "$dir/puzzle-$nr-without-solution.pdf"
+  echo "$dir/puzzle-$nr-without-solution.pdf"
+done
+
 clues_csv=$(IFS=,; echo "${with_clues[*]:-}")
 "$TYPST" compile --root . --input "clues=$clues_csv" typst/sammlung.typ sammlung.pdf
 echo sammlung.pdf

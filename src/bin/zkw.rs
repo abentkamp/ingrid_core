@@ -141,6 +141,12 @@ struct FillOpts {
     /// Maximum entry length
     #[arg(long, default_value_t = 10)]
     max_len: usize,
+    /// Series name printed in the title
+    #[arg(long, default_value = SERIES)]
+    series: String,
+    /// Language of the printed puzzle: de or en
+    #[arg(long, default_value = "de")]
+    lang: String,
     /// Grid width (columns)
     #[arg(long, default_value_t = 17)]
     width: usize,
@@ -609,7 +615,8 @@ fn puzzle_json(
 
     let solution_text = fill.solution.join("\n");
     Ok(json!({
-        "series": SERIES,
+        "series": opts.series,
+        "lang": opts.lang,
         "number": meta.number,
         "base_seed": meta.base_seed,
         "pattern_attempt": meta.pattern_attempt,
@@ -781,6 +788,15 @@ fn cmd_generate(
 
 fn cmd_refill(dir: &Path, force: bool, new_pattern: bool, opts: &FillOpts) -> Result<()> {
     let old = read_puzzle(dir)?;
+    // Series and language stay as they were.
+    let mut opts = opts.clone();
+    if let Some(series) = old["series"].as_str() {
+        opts.series = series.to_string();
+    }
+    if let Some(lang) = old["lang"].as_str() {
+        opts.lang = lang.to_string();
+    }
+    let opts = &opts;
     if !force {
         if old["words_checked"].as_bool() == Some(true) {
             return Err(Error("Words are already approved; use --force to refill anyway".into()));

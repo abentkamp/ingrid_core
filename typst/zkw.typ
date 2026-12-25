@@ -1,6 +1,27 @@
 // Layout for the Zuordnungs-Kreuzwort series. Puzzle data comes from zkw's puzzle.json, clues
 // from clues.json (same order as puzzle.json). See PLAN.md, section 4.
 
+// Printed labels per puzzle language (puzzle.json "lang"; German if missing).
+#let labels = (
+  de: (
+    no: "Nr.",
+    across: "Waagerecht",
+    down: "Senkrecht",
+    solution: "Lösung",
+    intro: [Finden Sie die Lösungswörter zu den Hinweisen und finden Sie die passende Stelle im
+      Gitter, um diese einzutragen.],
+  ),
+  en: (
+    no: "No.",
+    across: "Across",
+    down: "Down",
+    solution: "Solution",
+    intro: [Solve the clues and find the right place in the grid for each answer.],
+  ),
+)
+#let lang-of(p) = p.at("lang", default: "de")
+#let label(p, key) = labels.at(lang-of(p)).at(key)
+
 #let text-font = "Libertinus Serif"
 #let grid-font = "DejaVu Sans Mono"
 
@@ -114,8 +135,8 @@
   // Waagerecht on the left, Senkrecht on the right.
   columns: (1fr, 1fr),
   column-gutter: 8mm,
-  clue-list("Waagerecht", clue-texts(p, clues, "across"), struck: hint-index(p, "across"), sub: sub, gap: gap),
-  clue-list("Senkrecht", clue-texts(p, clues, "down"), struck: hint-index(p, "down"), sub: sub, gap: gap),
+  clue-list(label(p, "across"), clue-texts(p, clues, "across"), struck: hint-index(p, "across"), sub: sub, gap: gap),
+  clue-list(label(p, "down"), clue-texts(p, clues, "down"), struck: hint-index(p, "down"), sub: sub, gap: gap),
 )
 
 #let puzzle-page(p, clues: none, cell: auto) = {
@@ -123,11 +144,11 @@
   // and clues share one page.
   let large = p.height > 10
   let cell = if cell != auto { cell } else if large { calc.min(9.5mm, 170mm / p.width) } else { auto-cell(p) }
-  align(center, text(size: 18pt, weight: "bold", [#p.series Nr. #nr-text(p)]))
+  set text(lang: lang-of(p))
+  align(center, text(size: 18pt, weight: "bold", [#p.series #label(p, "no") #nr-text(p)]))
   v(1mm)
   align(center, text(size: 9.5pt, style: "italic", [
-    Finden Sie die Lösungswörter zu den Hinweisen und finden Sie die passende Stelle im Gitter,
-    um diese einzutragen.
+    #label(p, "intro")
   ]))
   v(if large { 3mm } else { 4mm })
   align(center, puzzle-grid(p, cell: cell))
@@ -144,7 +165,7 @@
 #let solution-block(p, cell: auto) = {
   let cell = if cell == auto { auto-cell(p) } else { cell }
   block(breakable: false, {
-    align(center, text(size: 13pt, weight: "bold", [Lösung Nr. #nr-text(p)]))
+    align(center, text(size: 13pt, weight: "bold", [#label(p, "solution") #label(p, "no") #nr-text(p)]))
     v(2mm)
     align(center, puzzle-grid(p, cell: cell, solution: true))
   })

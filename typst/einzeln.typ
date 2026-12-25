@@ -1,11 +1,13 @@
 // One puzzle: puzzle page, then solution page.
-// typst compile --root . --input nr=001 [--input clues=1] [--input solution=0] typst/einzeln.typ puzzles/001/puzzle-001.pdf
+// typst compile --root . --input nr=001 [--input clues=1] [--input solution=0] [--input dir=puzzles-en] typst/einzeln.typ puzzles/001/puzzle-001.pdf
 #import "zkw.typ": *
 
 #let nr = sys.inputs.at("nr")
-#let p = json("/puzzles/" + nr + "/puzzle.json")
+// --input dir=puzzles-en for another series folder.
+#let dir = "/" + sys.inputs.at("dir", default: "puzzles") + "/"
+#let p = json(dir + nr + "/puzzle.json")
 #let clues = if sys.inputs.at("clues", default: "0") == "1" {
-  json("/puzzles/" + nr + "/clues.json")
+  json(dir + nr + "/clues.json")
 } else { none }
 
 #show: setup
