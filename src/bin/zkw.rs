@@ -141,6 +141,12 @@ struct FillOpts {
     /// Maximum entry length
     #[arg(long, default_value_t = 10)]
     max_len: usize,
+    /// Grid width (columns)
+    #[arg(long, default_value_t = 17)]
+    width: usize,
+    /// Grid height (rows)
+    #[arg(long, default_value_t = 8)]
+    height: usize,
     /// Minimum number of blocks
     #[arg(long, default_value_t = 20)]
     min_blocks: usize,
@@ -489,7 +495,13 @@ fn try_fill(
 }
 
 fn pattern_config(opts: &FillOpts) -> PatternConfig {
+    let base = PatternConfig::like_original_17x8();
+    // Larger grids need proportionally more annealing steps.
+    let scale = (opts.width * opts.height) as f64 / (base.width * base.height) as f64;
     PatternConfig {
+        width: opts.width,
+        height: opts.height,
+        steps_per_restart: (base.steps_per_restart as f64 * scale.max(1.0)) as usize,
         min_blocks: opts.min_blocks,
         max_blocks: opts.max_blocks,
         max_len: opts.max_len,
@@ -498,7 +510,7 @@ fn pattern_config(opts: &FillOpts) -> PatternConfig {
         three_letter_weight: opts.three_letter_penalty,
         min_entries: opts.min_entries,
         max_entries: opts.max_entries,
-        ..PatternConfig::like_original_17x8()
+        ..base
     }
 }
 
@@ -616,6 +628,8 @@ fn puzzle_json(
             "max_blocks": opts.max_blocks,
             "fill_tries": opts.fill_tries,
             "require_crossed_two_letter_entries": true,
+            "width": opts.width,
+            "height": opts.height,
             "min_entry_len": opts.min_entry_len,
             "two_letter_penalty": opts.two_letter_penalty,
             "three_letter_penalty": opts.three_letter_penalty,

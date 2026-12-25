@@ -96,7 +96,20 @@
     .join()
 }
 
-#let puzzle-page(p, clues: none, cell: 10mm) = {
+// Cell size for a grid: 10 mm for the classic 17 columns, smaller for wider grids, so the grid
+// always fits the 170 mm text width.
+#let auto-cell(p, max: 10mm) = calc.min(max, 170mm / p.width)
+
+#let clue-columns(p, clues) = grid(
+  // Waagerecht on the left, Senkrecht on the right.
+  columns: (1fr, 1fr),
+  column-gutter: 8mm,
+  clue-list("Waagerecht", clue-texts(p, clues, "across"), struck: hint-index(p, "across")),
+  clue-list("Senkrecht", clue-texts(p, clues, "down"), struck: hint-index(p, "down")),
+)
+
+#let puzzle-page(p, clues: none, cell: auto) = {
+  let cell = if cell == auto { auto-cell(p) } else { cell }
   align(center, text(size: 18pt, weight: "bold", [#p.series Nr. #nr-text(p)]))
   v(1mm)
   align(center, text(size: 9.5pt, style: "italic", [
@@ -105,17 +118,19 @@
   ]))
   v(4mm)
   align(center, puzzle-grid(p, cell: cell))
-  v(7mm)
-  // Waagerecht on the left, Senkrecht on the right.
-  grid(
-    columns: (1fr, 1fr),
-    column-gutter: 8mm,
-    clue-list("Waagerecht", clue-texts(p, clues, "across"), struck: hint-index(p, "across")),
-    clue-list("Senkrecht", clue-texts(p, clues, "down"), struck: hint-index(p, "down")),
-  )
+  // A tall grid (e.g. 16 × 16) leaves no room for the clues: they go on the next page.
+  if p.height * cell > 110mm {
+    pagebreak()
+    align(center, text(size: 13pt, weight: "bold", [Hinweise zu Nr. #nr-text(p)]))
+    v(4mm)
+  } else {
+    v(7mm)
+  }
+  clue-columns(p, clues)
 }
 
-#let solution-block(p, cell: 10mm) = {
+#let solution-block(p, cell: auto) = {
+  let cell = if cell == auto { auto-cell(p) } else { cell }
   block(breakable: false, {
     align(center, text(size: 13pt, weight: "bold", [Lösung Nr. #nr-text(p)]))
     v(2mm)
@@ -123,4 +138,4 @@
   })
 }
 
-#let solution-page(p, cell: 10mm) = solution-block(p, cell: cell)
+#let solution-page(p, cell: auto) = solution-block(p, cell: cell)
