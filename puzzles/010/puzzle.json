@@ -1,0 +1,720 @@
+{
+  "series": "Zuordnungs-Kreuzwort",
+  "number": 10,
+  "base_seed": 1000,
+  "pattern_attempt": 0,
+  "fill_seed": 14966295206702057572,
+  "refill_round": 0,
+  "blocklist_commit": "5e7d7bd2fe2c8bb5ea9befa90581b8675154d7e5",
+  "wordlist_hash": "e97fb9a48302bbc5",
+  "words_checked": false,
+  "solution_hash": "5179202104de19b2",
+  "settings": {
+    "min_score": 50,
+    "short_min_score": 40,
+    "short_len": 3,
+    "max_len": 10,
+    "min_blocks": 46,
+    "max_blocks": 52,
+    "fill_tries": 30,
+    "require_crossed_two_letter_entries": true,
+    "width": 16,
+    "height": 16,
+    "min_entry_len": 4,
+    "two_letter_penalty": 0.0,
+    "three_letter_penalty": 0.0,
+    "min_entries": 50,
+    "max_entries": 100
+  },
+  "width": 16,
+  "height": 16,
+  "pattern": [
+    "......#....#....",
+    ".#.....#.....#.#",
+    "......#.........",
+    ".......#.......#",
+    "#....#....#.....",
+    "....#.......#.#.",
+    "#.#........#....",
+    "....#.#.#.......",
+    ".#.#.....#.#.#.#",
+    "....#.....#.....",
+    ".#.#.....#.#....",
+    ".......#........",
+    "#.......#.......",
+    ".....#.#....#.#.",
+    "#.......#.#.....",
+    ".....#.#....#.#."
+  ],
+  "solution": [
+    "GESANG#NERO#LIDO",
+    "R#TRIAS#RESTE#U#",
+    "ORAKEL#ESSZIMMER",
+    "SEPARAT#TUERMEN#",
+    "#GENE#OPEL#OASEN",
+    "HALS#FRONTAL#S#A",
+    "#L#ADRESSAT#PEST",
+    "LEDS#E#A#TORONTO",
+    "I#E#FIGUR#M#L#A#",
+    "PECH#ZENIT#LIMES",
+    "P#K#LESEN#I#ZETA",
+    "EINHEIT#DISKETTE",
+    "#MAENTEL#MILIZEN",
+    "KAMIN#I#UMSO#G#G",
+    "#GEKONNT#E#THESE",
+    "XENON#E#GRAZ#R#R"
+  ],
+  "hint_word": {
+    "word": "DISKETTE",
+    "row": 12,
+    "col": 9,
+    "dir": "across"
+  },
+  "hint_letter": "E",
+  "revealed_count": 44,
+  "revealed": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      2,
+      13
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      15
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      4,
+      14
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      11,
+      8
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      12,
+      1
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      12,
+      15
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      13,
+      4
+    ],
+    [
+      13,
+      7
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      15,
+      3
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      16,
+      2
+    ],
+    [
+      16,
+      7
+    ]
+  ],
+  "across": [
+    {
+      "word": "KAMIN",
+      "row": 14,
+      "col": 1,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ZENIT",
+      "row": 10,
+      "col": 6,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "FRONTAL",
+      "row": 6,
+      "col": 6,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "GENE",
+      "row": 5,
+      "col": 2,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "LIMES",
+      "row": 10,
+      "col": 12,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "HALS",
+      "row": 6,
+      "col": 1,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "OASEN",
+      "row": 5,
+      "col": 12,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "LEDS",
+      "row": 8,
+      "col": 1,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "SEPARAT",
+      "row": 4,
+      "col": 1,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "OPEL",
+      "row": 5,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "RESTE",
+      "row": 2,
+      "col": 9,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "XENON",
+      "row": 16,
+      "col": 1,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "THESE",
+      "row": 15,
+      "col": 12,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "ZETA",
+      "row": 11,
+      "col": 13,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ESSZIMMER",
+      "row": 3,
+      "col": 8,
+      "len": 9,
+      "score": 50
+    },
+    {
+      "word": "TORONTO",
+      "row": 8,
+      "col": 10,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "GEKONNT",
+      "row": 15,
+      "col": 2,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "LESEN",
+      "row": 11,
+      "col": 5,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "PECH",
+      "row": 10,
+      "col": 1,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "EINHEIT",
+      "row": 12,
+      "col": 1,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "UMSO",
+      "row": 14,
+      "col": 9,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "NERO",
+      "row": 1,
+      "col": 8,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "DISKETTE",
+      "row": 12,
+      "col": 9,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "FIGUR",
+      "row": 9,
+      "col": 5,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "GRAZ",
+      "row": 16,
+      "col": 9,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "TUERMEN",
+      "row": 4,
+      "col": 9,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "TRIAS",
+      "row": 2,
+      "col": 3,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "PEST",
+      "row": 7,
+      "col": 13,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "ADRESSAT",
+      "row": 7,
+      "col": 4,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "LIDO",
+      "row": 1,
+      "col": 13,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "GESANG",
+      "row": 1,
+      "col": 1,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "MILIZEN",
+      "row": 13,
+      "col": 10,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "ORAKEL",
+      "row": 3,
+      "col": 1,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "MAENTEL",
+      "row": 13,
+      "col": 2,
+      "len": 7,
+      "score": 50
+    }
+  ],
+  "down": [
+    {
+      "word": "STAETTE",
+      "row": 7,
+      "col": 15,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "DECKNAMEN",
+      "row": 8,
+      "col": 3,
+      "len": 9,
+      "score": 50
+    },
+    {
+      "word": "POLIZEI",
+      "row": 7,
+      "col": 13,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "IMAGE",
+      "row": 12,
+      "col": 2,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "NATO",
+      "row": 5,
+      "col": 16,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "REGALE",
+      "row": 3,
+      "col": 2,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "GALA",
+      "row": 1,
+      "col": 6,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "POSAUNE",
+      "row": 5,
+      "col": 8,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "TIROL",
+      "row": 2,
+      "col": 12,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "NIERE",
+      "row": 1,
+      "col": 5,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "HEIKO",
+      "row": 12,
+      "col": 4,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "RESULTAT",
+      "row": 1,
+      "col": 10,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "OSZE",
+      "row": 1,
+      "col": 11,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "TORE",
+      "row": 4,
+      "col": 7,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "STAPEL",
+      "row": 1,
+      "col": 3,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "METZGER",
+      "row": 10,
+      "col": 14,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "IMMER",
+      "row": 12,
+      "col": 10,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "LIPPE",
+      "row": 8,
+      "col": 1,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "LEMMA",
+      "row": 1,
+      "col": 13,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "KLOTZ",
+      "row": 12,
+      "col": 12,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "GROS",
+      "row": 1,
+      "col": 1,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ERSTENS",
+      "row": 1,
+      "col": 9,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "ATOM",
+      "row": 6,
+      "col": 11,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ISIS",
+      "row": 11,
+      "col": 11,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "LENNON",
+      "row": 11,
+      "col": 5,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "GESTEINE",
+      "row": 9,
+      "col": 7,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "RIND",
+      "row": 9,
+      "col": 9,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "MESSEN",
+      "row": 3,
+      "col": 14,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "FREIZEIT",
+      "row": 6,
+      "col": 6,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "DUENE",
+      "row": 1,
+      "col": 15,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "SAENGER",
+      "row": 10,
+      "col": 16,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "ARKANSAS",
+      "row": 1,
+      "col": 4,
+      "len": 8,
+      "score": 50
+    }
+  ],
+  "repeats_excluded": 337
+}
