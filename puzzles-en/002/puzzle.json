@@ -1,0 +1,356 @@
+{
+  "series": "Placement Crossword",
+  "lang": "en",
+  "number": 2,
+  "base_seed": 3000,
+  "pattern_attempt": 6,
+  "fill_seed": 15412863768414158879,
+  "refill_round": 0,
+  "blocklist_commit": "1bede71188dd61a6c3abad251204ee7b003fdeed",
+  "wordlist_hash": "d557675d40132c88",
+  "words_checked": true,
+  "solution_hash": "50386eb36d1239d9",
+  "settings": {
+    "min_score": 65,
+    "short_min_score": 40,
+    "short_len": 3,
+    "max_len": 10,
+    "min_blocks": 26,
+    "max_blocks": 32,
+    "fill_tries": 30,
+    "require_crossed_two_letter_entries": true,
+    "width": 17,
+    "height": 8,
+    "min_entry_len": 4,
+    "two_letter_penalty": 0.0,
+    "three_letter_penalty": 0.0,
+    "min_entries": 22,
+    "max_entries": 52
+  },
+  "width": 17,
+  "height": 8,
+  "pattern": [
+    "#.....#.#....#.#.",
+    ".#.#.#....#.#....",
+    "........#....#.#.",
+    ".#.#........#....",
+    "....#......#.#.#.",
+    "#.....#..........",
+    "....#....#.#.#.#.",
+    "#.....#.#........"
+  ],
+  "solution": [
+    "#MARRY#V#ENDS#F#I",
+    "Z#R#O#MIND#O#MAIN",
+    "OUTCOMES#IRON#M#C",
+    "N#I#MINISTER#WILL",
+    "EAST#DUTIES#H#L#I",
+    "#STOOD#INDICATION",
+    "SKIN#LONG#S#V#E#E",
+    "#SCENE#G#STRESSED"
+  ],
+  "hint_word": {
+    "word": "VISITING",
+    "row": 1,
+    "col": 8,
+    "dir": "down"
+  },
+  "hint_letter": "N",
+  "revealed_count": 18,
+  "revealed": [
+    [
+      1,
+      8
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      2,
+      9
+    ],
+    [
+      2,
+      17
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      13
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      6,
+      17
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      8,
+      8
+    ]
+  ],
+  "across": [
+    {
+      "word": "INDICATION",
+      "row": 6,
+      "col": 8,
+      "len": 10,
+      "score": 65
+    },
+    {
+      "word": "DUTIES",
+      "row": 5,
+      "col": 6,
+      "len": 6,
+      "score": 70
+    },
+    {
+      "word": "WILL",
+      "row": 4,
+      "col": 14,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "IRON",
+      "row": 3,
+      "col": 10,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "STRESSED",
+      "row": 8,
+      "col": 10,
+      "len": 8,
+      "score": 65
+    },
+    {
+      "word": "MARRY",
+      "row": 1,
+      "col": 2,
+      "len": 5,
+      "score": 65
+    },
+    {
+      "word": "STOOD",
+      "row": 6,
+      "col": 2,
+      "len": 5,
+      "score": 70
+    },
+    {
+      "word": "ENDS",
+      "row": 1,
+      "col": 10,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "SCENE",
+      "row": 8,
+      "col": 2,
+      "len": 5,
+      "score": 70
+    },
+    {
+      "word": "LONG",
+      "row": 7,
+      "col": 6,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "MIND",
+      "row": 2,
+      "col": 7,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "MAIN",
+      "row": 2,
+      "col": 14,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "MINISTER",
+      "row": 4,
+      "col": 5,
+      "len": 8,
+      "score": 70
+    },
+    {
+      "word": "EAST",
+      "row": 5,
+      "col": 1,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "OUTCOMES",
+      "row": 3,
+      "col": 1,
+      "len": 8,
+      "score": 65
+    },
+    {
+      "word": "SKIN",
+      "row": 7,
+      "col": 1,
+      "len": 4,
+      "score": 70
+    }
+  ],
+  "down": [
+    {
+      "word": "MIDDLE",
+      "row": 3,
+      "col": 6,
+      "len": 6,
+      "score": 70
+    },
+    {
+      "word": "ARTISTIC",
+      "row": 1,
+      "col": 3,
+      "len": 8,
+      "score": 65
+    },
+    {
+      "word": "VISITING",
+      "row": 1,
+      "col": 8,
+      "len": 8,
+      "score": 65
+    },
+    {
+      "word": "TONE",
+      "row": 5,
+      "col": 4,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "ZONE",
+      "row": 2,
+      "col": 1,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "INCLINED",
+      "row": 1,
+      "col": 17,
+      "len": 8,
+      "score": 65
+    },
+    {
+      "word": "SING",
+      "row": 4,
+      "col": 9,
+      "len": 4,
+      "score": 65
+    },
+    {
+      "word": "HAVE",
+      "row": 5,
+      "col": 13,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "ROOM",
+      "row": 1,
+      "col": 5,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "MENU",
+      "row": 2,
+      "col": 7,
+      "len": 4,
+      "score": 65
+    },
+    {
+      "word": "RESIST",
+      "row": 3,
+      "col": 11,
+      "len": 6,
+      "score": 65
+    },
+    {
+      "word": "FAMILIES",
+      "row": 1,
+      "col": 15,
+      "len": 8,
+      "score": 70
+    },
+    {
+      "word": "EDITED",
+      "row": 1,
+      "col": 10,
+      "len": 6,
+      "score": 65
+    },
+    {
+      "word": "DOOR",
+      "row": 1,
+      "col": 12,
+      "len": 4,
+      "score": 70
+    },
+    {
+      "word": "ASKS",
+      "row": 5,
+      "col": 2,
+      "len": 4,
+      "score": 65
+    }
+  ],
+  "repeats_excluded": 35
+}

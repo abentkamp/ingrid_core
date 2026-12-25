@@ -6,6 +6,12 @@
       "dir": "001",
       "puzzle": "/puzzles-en/001/puzzle.json",
       "clues": "/puzzles-en/001/clues.json"
+    },
+    {
+      "number": 2,
+      "dir": "002",
+      "puzzle": "/puzzles-en/002/puzzle.json",
+      "clues": "/puzzles-en/002/clues.json"
     }
   ]
 }

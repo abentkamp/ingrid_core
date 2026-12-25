@@ -306,3 +306,10 @@ contains many fragments, so expect around 15–20 refill rounds at first; the bl
 `puzzle.json` carries `"lang": "en"`, which switches the PDF to English labels; `build.sh` writes
 `puzzle-NNN.pdf` and `puzzle-NNN-without-solution.pdf` there.
 
+**Easy English puzzles** (since English 002; 001 was still too hard): only the 5,000 most common
+words (`--min-score 65`; scores are 70/65/60/55/50 for the top 2,500/5,000/10,000/20,000/rest)
+and more black squares (`--min-blocks 26 --max-blocks 32 --min-entries 22 --max-patterns 60`).
+Measured on 8 patterns: 2 filled with the top 5,000 (a failure costs only milliseconds, so trying
+more patterns is cheap), 7 with the top 10,000 (`--min-score 60`). Clues: plain everyday
+definitions or fill-in phrases.
+
