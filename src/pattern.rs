@@ -42,6 +42,10 @@ pub struct PatternConfig {
     pub three_letter_weight: f64,
     pub best_of: usize,
 
+    /// Generate patterns with 180° rotational symmetry (block at a cell ⇔ block at the opposite
+    /// cell), as in classic crosswords.
+    pub symmetric: bool,
+
     /// Entries longer than this are "long": allowed, but penalized.
     pub long_threshold: usize,
 
@@ -85,6 +89,7 @@ impl PatternConfig {
             two_letter_weight: 0.0,
             three_letter_weight: 0.0,
             best_of: 5,
+            symmetric: false,
             long_threshold: 8,
             max_long_entries: 2,
             max_two_letter_entries: 4,
@@ -453,12 +458,37 @@ pub fn generate_pattern<R: Rng>(config: &PatternConfig, rng: &mut R) -> Option<P
     let mut successful_restarts = 0;
 
     for _ in 0..config.max_restarts {
-        let block_count = rng.random_range(config.min_blocks..=config.max_blocks);
+        let mut block_count = rng.random_range(config.min_blocks..=config.max_blocks);
         let mut cells: Vec<usize> = (0..cell_count).collect();
         cells.shuffle(rng);
         let mut blocks = vec![false; cell_count];
-        for &idx in &cells[..block_count] {
-            blocks[idx] = true;
+        if config.symmetric {
+            // Without a centre cell, symmetric patterns have an even number of blocks.
+            let has_centre = cell_count % 2 == 1;
+            if !has_centre && block_count % 2 == 1 {
+                block_count = if block_count > config.min_blocks { block_count - 1 } else { block_count + 1 };
+            }
+            let mut placed = 0;
+            for &idx in &cells {
+                let mirror = cell_count - 1 - idx;
+                if placed >= block_count || blocks[idx] {
+                    continue;
+                }
+                if mirror == idx {
+                    if (block_count - placed) % 2 == 1 {
+                        blocks[idx] = true;
+                        placed += 1;
+                    }
+                } else if block_count - placed >= 2 {
+                    blocks[idx] = true;
+                    blocks[mirror] = true;
+                    placed += 2;
+                }
+            }
+        } else {
+            for &idx in &cells[..block_count] {
+                blocks[idx] = true;
+            }
         }
         let mut pattern = Pattern {
             width: config.width,
@@ -489,8 +519,17 @@ pub fn generate_pattern<R: Rng>(config: &PatternConfig, rng: &mut R) -> Option<P
                 (0..cell_count).filter(|&i| !pattern.blocks[i]).collect();
             let from = *block_cells.choose(rng).unwrap();
             let to = *white_cells.choose(rng).unwrap();
+            // In symmetric mode the mirror cells move along (cell i mirrors cell n-1-i).
+            let (from_m, to_m) = (cell_count - 1 - from, cell_count - 1 - to);
+            if config.symmetric && (pattern.blocks[to_m] || (from == from_m) != (to == to_m)) {
+                continue;
+            }
             pattern.blocks[from] = false;
             pattern.blocks[to] = true;
+            if config.symmetric {
+                pattern.blocks[from_m] = false;
+                pattern.blocks[to_m] = true;
+            }
 
             let (new_hard, new_soft, new_short) = energy(&pattern, config);
             let delta = HARD_WEIGHT * (new_hard as f64 - hard as f64)
@@ -502,6 +541,10 @@ pub fn generate_pattern<R: Rng>(config: &PatternConfig, rng: &mut R) -> Option<P
             } else {
                 pattern.blocks[to] = false;
                 pattern.blocks[from] = true;
+                if config.symmetric {
+                    pattern.blocks[to_m] = false;
+                    pattern.blocks[from_m] = true;
+                }
             }
         }
 
@@ -638,6 +681,29 @@ mod tests {
                 .sum()
         };
         assert!(count(&weighted) < count(&base));
+    }
+
+    #[test]
+    fn symmetric_patterns_are_symmetric_and_legal() {
+        for (w, h) in [(17, 8), (16, 16)] {
+            let mut config = PatternConfig::like_original_17x8();
+            config.width = w;
+            config.height = h;
+            config.symmetric = true;
+            config.min_entry_len = 4;
+            config.min_entries = 20;
+            config.max_entries = 100;
+            if h == 16 {
+                config.min_blocks = 46;
+                config.max_blocks = 52;
+                config.steps_per_restart = 10_000;
+            }
+            let mut rng = SmallRng::seed_from_u64(7);
+            let p = generate_pattern(&config, &mut rng).expect("pattern");
+            let n = p.blocks.len();
+            assert!((0..n).all(|i| p.blocks[i] == p.blocks[n - 1 - i]), "{w}x{h} not symmetric");
+            assert!(is_legal(&p, &config));
+        }
     }
 
     #[test]

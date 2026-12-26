@@ -145,6 +145,12 @@ struct FillOpts {
     /// (1 = always the most frequent letter, for easy puzzles)
     #[arg(long, default_value_t = 4)]
     hint_letters: usize,
+    /// Letters never used as the pre-filled letter, e.g. E (it is far more frequent than others)
+    #[arg(long, default_value = "")]
+    hint_exclude: String,
+    /// Grid with 180° rotational symmetry
+    #[arg(long)]
+    symmetric: bool,
     /// Series name printed in the title
     #[arg(long, default_value = SERIES)]
     series: String,
@@ -515,6 +521,7 @@ fn pattern_config(opts: &FillOpts) -> PatternConfig {
         min_blocks: opts.min_blocks,
         max_blocks: opts.max_blocks,
         max_len: opts.max_len,
+        symmetric: opts.symmetric,
         min_entry_len: opts.min_entry_len,
         two_letter_weight: opts.two_letter_penalty,
         three_letter_weight: opts.three_letter_penalty,
@@ -539,7 +546,7 @@ struct Hints {
     revealed: BTreeSet<(usize, usize)>,
 }
 
-fn choose_hints(fill: &Fill, seed: u64, top_letters: usize) -> Result<Hints> {
+fn choose_hints(fill: &Fill, seed: u64, top_letters: usize, exclude: &str) -> Result<Hints> {
     let mut rng = SmallRng::seed_from_u64(seed);
 
     let candidates: Vec<usize> = (0..fill.entries.len())
@@ -558,7 +565,13 @@ fn choose_hints(fill: &Fill, seed: u64, top_letters: usize) -> Result<Hints> {
     }
     let mut by_frequency: Vec<(char, u32)> = counts.into_iter().collect();
     by_frequency.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
-    let top: Vec<char> = by_frequency.iter().take(top_letters.max(1)).map(|&(ch, _)| ch).collect();
+    let exclude = exclude.to_uppercase();
+    let top: Vec<char> = by_frequency
+        .iter()
+        .map(|&(ch, _)| ch)
+        .filter(|ch| !exclude.contains(*ch))
+        .take(top_letters.max(1))
+        .collect();
     let letter = *top.choose(&mut rng).unwrap();
 
     let mut revealed: BTreeSet<(usize, usize)> = fill.entries[word].cells().into_iter().collect();
@@ -596,6 +609,7 @@ fn puzzle_json(
         fill,
         derive_seed(meta.base_seed, meta.number, STREAM_HINTS, meta.pattern_attempt),
         opts.hint_letters,
+        &opts.hint_exclude,
     )?;
     let hint_entry = &fill.entries[hints.word];
 
@@ -641,6 +655,8 @@ fn puzzle_json(
             "fill_tries": opts.fill_tries,
             "require_crossed_two_letter_entries": true,
             "hint_letters": opts.hint_letters,
+            "hint_exclude": opts.hint_exclude,
+            "symmetric": opts.symmetric,
             "width": opts.width,
             "height": opts.height,
             "min_entry_len": opts.min_entry_len,
