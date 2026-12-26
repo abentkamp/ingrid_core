@@ -16,3 +16,4 @@ erzeugt mit `python3 -I scripts/puzzle-stats.py`.
 | 009 | mittel | 32 | 0 | 5.9 | 35 (31%) | 14 (12%) | RUTEN + A |
 | 010 | schwer | 66 | 0 | 5.6 | 47 (22%) | 44 (21%) | DISKETTE + E |
 | 011 | – | 37 | 0 | 5.5 | 24 (21%) | 15 (13%) | PUTIN + A |
+| 012 | – | 63 | 0 | 5.7 | 54 (26%) | 44 (21%) | ZAGREB + E |

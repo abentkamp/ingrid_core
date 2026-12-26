@@ -192,3 +192,8 @@ OBLAG     # Präteritum von obliegen
 TRAT      # Präteritum von treten
 STAENDEN  # Dativ Plural (Plural: STAENDE)
 DHABI     # nur in "Abu Dhabi"
+MANZ      # obskurer Name
+LAESST    # 3. Person von lassen
+NAHM      # Präteritum von nehmen
+GING      # Präteritum von gehen
+WARF      # Präteritum von werfen

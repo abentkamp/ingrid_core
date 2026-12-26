@@ -1,0 +1,701 @@
+{
+  "series": "Zuordnungs-Kreuzwort",
+  "lang": "de",
+  "number": 12,
+  "base_seed": 1000,
+  "pattern_attempt": 3,
+  "fill_seed": 14307180403401939167,
+  "refill_round": 3,
+  "blocklist_commit": "02b1c62a387fad88b2fc358d03a270de8760e196+dirty",
+  "wordlist_hash": "b8925b467dcdad94",
+  "words_checked": true,
+  "solution_hash": "023433d1cd79603b",
+  "settings": {
+    "min_score": 50,
+    "short_min_score": 40,
+    "short_len": 3,
+    "max_len": 10,
+    "min_blocks": 46,
+    "max_blocks": 52,
+    "fill_tries": 30,
+    "require_crossed_two_letter_entries": true,
+    "hint_letters": 4,
+    "width": 16,
+    "height": 16,
+    "min_entry_len": 4,
+    "two_letter_penalty": 0.0,
+    "three_letter_penalty": 0.0,
+    "min_entries": 50,
+    "max_entries": 100
+  },
+  "width": 16,
+  "height": 16,
+  "pattern": [
+    "#......#.#......",
+    ".#.#.#.........#",
+    ".......#........",
+    ".#.#.#..........",
+    "......#.#.#.....",
+    "#.#.#.......#.#.",
+    "......#......#.#",
+    "#.#....#.#.#....",
+    "......#........#",
+    "#.#........#....",
+    ".#.#.#....#.....",
+    "....#.......#.#.",
+    ".#.#.....#......",
+    "........#.......",
+    ".#.#.....#......",
+    "......#.#....#.#"
+  ],
+  "solution": [
+    "#UMFANG#P#LINDAU",
+    "K#A#B#ORIGINAER#",
+    "ABLEBEN#KASSETTE",
+    "U#E#A#GAESTEHAUS",
+    "MARKUS#M#S#REISE",
+    "#R#O#CHOLERA#L#L",
+    "BEINAH#RENATE#H#",
+    "#N#KNIE#S#D#IVAN",
+    "GERADE#BEHALTEN#",
+    "#N#VERGASER#ERST",
+    "K#A#N#URAL#ALLEE",
+    "INNE#HEBAMME#E#S",
+    "B#T#VITAL#ERBGUT",
+    "BERLINER#GEMUESE",
+    "U#A#ZAREN#RENNEN",
+    "ZAGREB#N#GELD#R#"
+  ],
+  "hint_word": {
+    "word": "ZAGREB",
+    "row": 16,
+    "col": 1,
+    "dir": "across"
+  },
+  "hint_letter": "E",
+  "revealed_count": 44,
+  "revealed": [
+    [
+      2,
+      14
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      13
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      12,
+      4
+    ],
+    [
+      12,
+      7
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      14,
+      2
+    ],
+    [
+      14,
+      7
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      15,
+      8
+    ],
+    [
+      15,
+      12
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      16,
+      1
+    ],
+    [
+      16,
+      2
+    ],
+    [
+      16,
+      3
+    ],
+    [
+      16,
+      4
+    ],
+    [
+      16,
+      5
+    ],
+    [
+      16,
+      6
+    ],
+    [
+      16,
+      11
+    ]
+  ],
+  "across": [
+    {
+      "word": "URAL",
+      "row": 11,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "KNIE",
+      "row": 8,
+      "col": 4,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "VERGASER",
+      "row": 10,
+      "col": 4,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "ABLEBEN",
+      "row": 3,
+      "col": 1,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "IVAN",
+      "row": 8,
+      "col": 13,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "KASSETTE",
+      "row": 3,
+      "col": 9,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "GELD",
+      "row": 16,
+      "col": 10,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "RENNEN",
+      "row": 15,
+      "col": 11,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "ZAREN",
+      "row": 15,
+      "col": 5,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "UMFANG",
+      "row": 1,
+      "col": 2,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "BEHALTEN",
+      "row": 9,
+      "col": 8,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "ERST",
+      "row": 10,
+      "col": 13,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "LINDAU",
+      "row": 1,
+      "col": 11,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "HEBAMME",
+      "row": 12,
+      "col": 6,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "REISE",
+      "row": 5,
+      "col": 12,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "RENATE",
+      "row": 7,
+      "col": 8,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "INNE",
+      "row": 12,
+      "col": 1,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "GEMUESE",
+      "row": 14,
+      "col": 10,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "ERBGUT",
+      "row": 13,
+      "col": 11,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "CHOLERA",
+      "row": 6,
+      "col": 6,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "BERLINER",
+      "row": 14,
+      "col": 1,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "MARKUS",
+      "row": 5,
+      "col": 1,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "ALLEE",
+      "row": 11,
+      "col": 12,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "GERADE",
+      "row": 9,
+      "col": 1,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "VITAL",
+      "row": 13,
+      "col": 5,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ORIGINAER",
+      "row": 2,
+      "col": 7,
+      "len": 9,
+      "score": 50
+    },
+    {
+      "word": "GAESTEHAUS",
+      "row": 4,
+      "col": 7,
+      "len": 10,
+      "score": 50
+    },
+    {
+      "word": "ZAGREB",
+      "row": 16,
+      "col": 1,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "BEINAH",
+      "row": 7,
+      "col": 1,
+      "len": 6,
+      "score": 50
+    }
+  ],
+  "down": [
+    {
+      "word": "HANSE",
+      "row": 7,
+      "col": 15,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "GUETER",
+      "row": 10,
+      "col": 7,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "BUND",
+      "row": 13,
+      "col": 13,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "AMOR",
+      "row": 4,
+      "col": 8,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ESEL",
+      "row": 3,
+      "col": 16,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "MEERE",
+      "row": 12,
+      "col": 11,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "KAUM",
+      "row": 2,
+      "col": 1,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "EITEL",
+      "row": 7,
+      "col": 13,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "VERLEGEN",
+      "row": 8,
+      "col": 14,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "USER",
+      "row": 13,
+      "col": 15,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "NAEHE",
+      "row": 1,
+      "col": 13,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "PIKE",
+      "row": 1,
+      "col": 9,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ABBAU",
+      "row": 1,
+      "col": 5,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "GONG",
+      "row": 1,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ANTRAG",
+      "row": 11,
+      "col": 3,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "ARENEN",
+      "row": 5,
+      "col": 2,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "KONKAV",
+      "row": 5,
+      "col": 4,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "BARBAREN",
+      "row": 9,
+      "col": 8,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "DETAIL",
+      "row": 1,
+      "col": 14,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "MALER",
+      "row": 1,
+      "col": 3,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "HELM",
+      "row": 9,
+      "col": 10,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "INSERAT",
+      "row": 1,
+      "col": 12,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "LESESAAL",
+      "row": 6,
+      "col": 9,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "TESTEN",
+      "row": 10,
+      "col": 16,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "RADAR",
+      "row": 6,
+      "col": 11,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "GASSEN",
+      "row": 2,
+      "col": 10,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "VIZE",
+      "row": 13,
+      "col": 5,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "AERMEL",
+      "row": 11,
+      "col": 12,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "SCHIER",
+      "row": 5,
+      "col": 6,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "LIST",
+      "row": 1,
+      "col": 11,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "ANDEN",
+      "row": 7,
+      "col": 5,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "HINAB",
+      "row": 12,
+      "col": 6,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ARTUS",
+      "row": 1,
+      "col": 15,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "KIBBUZ",
+      "row": 11,
+      "col": 1,
+      "len": 6,
+      "score": 50
+    }
+  ],
+  "repeats_excluded": 440
+}
