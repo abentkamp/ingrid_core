@@ -315,3 +315,8 @@ definitions or fill-in phrases.
 Easy puzzles also pre-fill the most common letter (`--hint-letters 1`; the German default 4 picks
 at random among the four most frequent).
 
+**Symmetric grids** (since 013): `--symmetric` makes the block pattern 180° rotationally symmetric,
+as in classic crosswords. 013 (16 × 16, 46 blocks) filled on the first pattern.
+`--hint-exclude E` keeps E out of the pre-filled-letter choice (E is ~19% of all letters, nearly
+twice as frequent as A; the user asked for another letter than E in 012).
+

@@ -197,3 +197,7 @@ LAESST    # 3. Person von lassen
 NAHM      # Präteritum von nehmen
 GING      # Präteritum von gehen
 WARF      # Präteritum von werfen
+BESTEHENS # Genitiv
+ERGAB     # Präteritum von ergeben
+GEDRAENGT # Partizip, nicht lexikalisiert
+WARD      # Präteritum von werden (veraltet)
