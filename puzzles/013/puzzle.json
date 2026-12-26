@@ -1,0 +1,684 @@
+{
+  "series": "Zuordnungs-Kreuzwort",
+  "lang": "de",
+  "number": 13,
+  "base_seed": 1000,
+  "pattern_attempt": 0,
+  "fill_seed": 601244604423277188,
+  "refill_round": 0,
+  "blocklist_commit": "4c0a93d4824956e4abfc7f90a3288d51cd947cfe",
+  "wordlist_hash": "80c06016dc375dfb",
+  "words_checked": false,
+  "solution_hash": "8ac4ce5534e8d411",
+  "settings": {
+    "min_score": 50,
+    "short_min_score": 40,
+    "short_len": 3,
+    "max_len": 10,
+    "min_blocks": 46,
+    "max_blocks": 52,
+    "fill_tries": 30,
+    "require_crossed_two_letter_entries": true,
+    "hint_letters": 4,
+    "hint_exclude": "E",
+    "symmetric": true,
+    "width": 16,
+    "height": 16,
+    "min_entry_len": 4,
+    "two_letter_penalty": 0.0,
+    "three_letter_penalty": 0.0,
+    "min_entries": 50,
+    "max_entries": 100
+  },
+  "width": 16,
+  "height": 16,
+  "pattern": [
+    ".....#....#.....",
+    ".#.#.....#....#.",
+    ".....#....#.....",
+    ".........#......",
+    "....#.#......#.#",
+    "#.#......#.#....",
+    ".#......#.......",
+    ".....#.#....#.#.",
+    ".#.#....#.#.....",
+    ".......#......#.",
+    "....#.#......#.#",
+    "#.#......#.#....",
+    "......#.........",
+    ".....#....#.....",
+    ".#....#.....#.#.",
+    ".....#....#....."
+  ],
+  "solution": [
+    "KNABE#RUSS#SACHE",
+    "R#N#HEERE#ROTH#D",
+    "EDGAR#BENZ#WEIHE",
+    "BESTEHENS#SIMPEL",
+    "SATT#A#KOPIEN#S#",
+    "#L#IRAKER#M#OESE",
+    "C#PLURAL#PORTIER",
+    "HERAN#R#GINA#M#G",
+    "R#I#EWIG#R#THEMA",
+    "OSMANEN#GATTER#B",
+    "MAAR#L#AETHER#V#",
+    "#M#KELTEN#O#BIOS",
+    "PEDALE#GEDRAENGT",
+    "ANODE#GIRO#MITTE",
+    "K#SENF#DARUM#E#R",
+    "TREND#ZELT#ERLEN"
+  ],
+  "hint_word": {
+    "word": "KELTEN",
+    "row": 12,
+    "col": 4,
+    "dir": "across"
+  },
+  "hint_letter": "T",
+  "revealed_count": 20,
+  "revealed": [
+    [
+      2,
+      13
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      12,
+      4
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      12,
+      7
+    ],
+    [
+      12,
+      8
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      16,
+      1
+    ],
+    [
+      16,
+      10
+    ]
+  ],
+  "across": [
+    {
+      "word": "BIOS",
+      "row": 12,
+      "col": 13,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ROTH",
+      "row": 2,
+      "col": 11,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "BESTEHENS",
+      "row": 4,
+      "col": 1,
+      "len": 9,
+      "score": 55
+    },
+    {
+      "word": "PLURAL",
+      "row": 7,
+      "col": 3,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "AETHER",
+      "row": 11,
+      "col": 8,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "WEIHE",
+      "row": 3,
+      "col": 12,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "THEMA",
+      "row": 9,
+      "col": 12,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "SACHE",
+      "row": 1,
+      "col": 12,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "DARUM",
+      "row": 15,
+      "col": 8,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "GIRO",
+      "row": 14,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "OESE",
+      "row": 6,
+      "col": 13,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "GATTER",
+      "row": 10,
+      "col": 9,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "GINA",
+      "row": 8,
+      "col": 9,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ZELT",
+      "row": 16,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "SATT",
+      "row": 5,
+      "col": 1,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "EWIG",
+      "row": 9,
+      "col": 5,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "TREND",
+      "row": 16,
+      "col": 1,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "RUSS",
+      "row": 1,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "GEDRAENGT",
+      "row": 13,
+      "col": 8,
+      "len": 9,
+      "score": 50
+    },
+    {
+      "word": "IRAKER",
+      "row": 6,
+      "col": 4,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "BENZ",
+      "row": 3,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "KOPIEN",
+      "row": 5,
+      "col": 8,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "HEERE",
+      "row": 2,
+      "col": 5,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ANODE",
+      "row": 14,
+      "col": 1,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "KNABE",
+      "row": 1,
+      "col": 1,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "MAAR",
+      "row": 11,
+      "col": 1,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "PEDALE",
+      "row": 13,
+      "col": 1,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "EDGAR",
+      "row": 3,
+      "col": 1,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "MITTE",
+      "row": 14,
+      "col": 12,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "SIMPEL",
+      "row": 4,
+      "col": 11,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "OSMANEN",
+      "row": 10,
+      "col": 1,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "PORTIER",
+      "row": 7,
+      "col": 10,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "ERLEN",
+      "row": 16,
+      "col": 12,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "HERAN",
+      "row": 8,
+      "col": 1,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "SENF",
+      "row": 15,
+      "col": 3,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "KELTEN",
+      "row": 12,
+      "col": 4,
+      "len": 6,
+      "score": 50
+    }
+  ],
+  "down": [
+    {
+      "word": "ATTILA",
+      "row": 3,
+      "col": 4,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "PRIMA",
+      "row": 7,
+      "col": 3,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "HERBEI",
+      "row": 9,
+      "col": 13,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "THOR",
+      "row": 10,
+      "col": 11,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "SOWIE",
+      "row": 1,
+      "col": 12,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "EDEL",
+      "row": 1,
+      "col": 16,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ARKADEN",
+      "row": 10,
+      "col": 4,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "KARIN",
+      "row": 6,
+      "col": 7,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "CHIP",
+      "row": 1,
+      "col": 14,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "GENERAL",
+      "row": 10,
+      "col": 9,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "EHRE",
+      "row": 1,
+      "col": 5,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "PAKT",
+      "row": 13,
+      "col": 1,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "AMME",
+      "row": 13,
+      "col": 12,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "EIMER",
+      "row": 6,
+      "col": 14,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "SIMON",
+      "row": 4,
+      "col": 11,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "DEAL",
+      "row": 3,
+      "col": 2,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "HAAR",
+      "row": 4,
+      "col": 6,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "ANGST",
+      "row": 1,
+      "col": 3,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "DORT",
+      "row": 13,
+      "col": 10,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "ELEND",
+      "row": 12,
+      "col": 5,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "KREBS",
+      "row": 1,
+      "col": 1,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "SENSOR",
+      "row": 1,
+      "col": 9,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "WELLE",
+      "row": 9,
+      "col": 6,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "VOGT",
+      "row": 11,
+      "col": 15,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "DOSE",
+      "row": 13,
+      "col": 3,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "CHROM",
+      "row": 7,
+      "col": 1,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "INTEL",
+      "row": 12,
+      "col": 14,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "URENKEL",
+      "row": 1,
+      "col": 8,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "ERGAB",
+      "row": 6,
+      "col": 16,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "SAMEN",
+      "row": 10,
+      "col": 2,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "ATEMNOT",
+      "row": 1,
+      "col": 13,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "RATTE",
+      "row": 7,
+      "col": 12,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "REBE",
+      "row": 1,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "PIRAT",
+      "row": 7,
+      "col": 10,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "HESSE",
+      "row": 3,
+      "col": 15,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "STERN",
+      "row": 12,
+      "col": 16,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "AEGIDE",
+      "row": 11,
+      "col": 8,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "RUNEN",
+      "row": 6,
+      "col": 5,
+      "len": 5,
+      "score": 50
+    }
+  ],
+  "repeats_excluded": 503
+}

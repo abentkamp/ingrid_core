@@ -72,6 +72,12 @@
       "dir": "012",
       "puzzle": "/puzzles/012/puzzle.json",
       "clues": "/puzzles/012/clues.json"
+    },
+    {
+      "number": 13,
+      "dir": "013",
+      "puzzle": "/puzzles/013/puzzle.json",
+      "clues": "/puzzles/013/clues.json"
     }
   ]
 }
