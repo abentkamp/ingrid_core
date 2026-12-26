@@ -14,4 +14,5 @@ erzeugt mit `python3 -I scripts/puzzle-stats.py`.
 | 007 | schwer | 35 | 0 | 5.6 | 28 (25%) | 16 (14%) | ADLER + T |
 | 008 | schwer | 31 | 0 | 6.1 | 36 (32%) | 15 (13%) | DAGMAR + A |
 | 009 | mittel | 32 | 0 | 5.9 | 35 (31%) | 14 (12%) | RUTEN + A |
-| 010 | – | 66 | 0 | 5.6 | 47 (22%) | 44 (21%) | DISKETTE + E |
+| 010 | schwer | 66 | 0 | 5.6 | 47 (22%) | 44 (21%) | DISKETTE + E |
+| 011 | – | 37 | 0 | 5.5 | 24 (21%) | 15 (13%) | PUTIN + A |

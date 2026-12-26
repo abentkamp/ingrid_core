@@ -60,6 +60,12 @@
       "dir": "010",
       "puzzle": "/puzzles/010/puzzle.json",
       "clues": "/puzzles/010/clues.json"
+    },
+    {
+      "number": 11,
+      "dir": "011",
+      "puzzle": "/puzzles/011/puzzle.json",
+      "clues": "/puzzles/011/clues.json"
     }
   ]
 }

@@ -180,3 +180,15 @@ MIED      # Präteritum von meiden
 GEAHNDET  # Partizip, nicht lexikalisiert
 DIESELBE  # flektiert (Grundform DERSELBE)
 GEMIEDEN  # Partizip, nicht lexikalisiert
+HAENDEN   # Dativ Plural (Plural: HAENDE)
+PRIES     # Präteritum von preisen
+RANDE     # Dativ (am Rande)
+GELESEN   # Partizip, nicht lexikalisiert
+GEEHRT    # Partizip, nicht lexikalisiert
+GEMAUERT  # Partizip, nicht lexikalisiert
+ANGEBAUT  # Partizip, nicht lexikalisiert
+LAUDE     # nur in "cum laude"
+OBLAG     # Präteritum von obliegen
+TRAT      # Präteritum von treten
+STAENDEN  # Dativ Plural (Plural: STAENDE)
+DHABI     # nur in "Abu Dhabi"

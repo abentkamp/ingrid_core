@@ -1,0 +1,387 @@
+{
+  "series": "Zuordnungs-Kreuzwort",
+  "lang": "de",
+  "number": 11,
+  "base_seed": 1000,
+  "pattern_attempt": 5,
+  "fill_seed": 7886613815687154585,
+  "refill_round": 7,
+  "blocklist_commit": "5e7d7bd2fe2c8bb5ea9befa90581b8675154d7e5+dirty",
+  "wordlist_hash": "c6f9f67ba0f2f9e6",
+  "words_checked": true,
+  "solution_hash": "16327d76caaef17a",
+  "settings": {
+    "min_score": 50,
+    "short_min_score": 40,
+    "short_len": 3,
+    "max_len": 10,
+    "min_blocks": 20,
+    "max_blocks": 24,
+    "fill_tries": 30,
+    "require_crossed_two_letter_entries": true,
+    "hint_letters": 4,
+    "width": 17,
+    "height": 8,
+    "min_entry_len": 4,
+    "two_letter_penalty": 0.0,
+    "three_letter_penalty": 0.0,
+    "min_entries": 28,
+    "max_entries": 52
+  },
+  "width": 17,
+  "height": 8,
+  "pattern": [
+    "......#.....#....",
+    "#.#.#.....#.....#",
+    "......#.....#....",
+    "..........#.....#",
+    ".....#.....#.....",
+    ".#.#....#........",
+    ".....#.....#.....",
+    ".#.#....#....#.#."
+  ],
+  "solution": [
+    "ALEPPO#SPECK#GABE",
+    "#E#L#FUTUR#LAUNE#",
+    "ABGABE#ATOME#ELLE",
+    "SELTENHEIT#EINIG#",
+    "KRETA#ANNIE#STEIF",
+    "E#I#MILD#SCHLEGEL",
+    "SICHT#MERCK#ARENA",
+    "E#H#EUER#HEIM#N#K"
+  ],
+  "hint_word": {
+    "word": "PUTIN",
+    "row": 1,
+    "col": 9,
+    "dir": "down"
+  },
+  "hint_letter": "A",
+  "revealed_count": 15,
+  "revealed": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      1,
+      15
+    ],
+    [
+      2,
+      9
+    ],
+    [
+      2,
+      13
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      7,
+      17
+    ]
+  ],
+  "across": [
+    {
+      "word": "KRETA",
+      "row": 5,
+      "col": 1,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "FUTUR",
+      "row": 2,
+      "col": 6,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "STEIF",
+      "row": 5,
+      "col": 13,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "LAUNE",
+      "row": 2,
+      "col": 12,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ABGABE",
+      "row": 3,
+      "col": 1,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "SELTENHEIT",
+      "row": 4,
+      "col": 1,
+      "len": 10,
+      "score": 50
+    },
+    {
+      "word": "SPECK",
+      "row": 1,
+      "col": 8,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "GABE",
+      "row": 1,
+      "col": 14,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "ANNIE",
+      "row": 5,
+      "col": 7,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "ARENA",
+      "row": 7,
+      "col": 13,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "MERCK",
+      "row": 7,
+      "col": 7,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ELLE",
+      "row": 3,
+      "col": 14,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "MILD",
+      "row": 6,
+      "col": 5,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "EUER",
+      "row": 8,
+      "col": 5,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "SICHT",
+      "row": 7,
+      "col": 1,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "ALEPPO",
+      "row": 1,
+      "col": 1,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "ATOME",
+      "row": 3,
+      "col": 8,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "SCHLEGEL",
+      "row": 6,
+      "col": 10,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "EINIG",
+      "row": 4,
+      "col": 12,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "HEIM",
+      "row": 8,
+      "col": 10,
+      "len": 4,
+      "score": 55
+    }
+  ],
+  "down": [
+    {
+      "word": "FLAK",
+      "row": 5,
+      "col": 17,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "GLEICH",
+      "row": 3,
+      "col": 3,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "HALME",
+      "row": 4,
+      "col": 7,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ECKE",
+      "row": 5,
+      "col": 11,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "KLEE",
+      "row": 1,
+      "col": 12,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "OFEN",
+      "row": 1,
+      "col": 6,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "PUTIN",
+      "row": 1,
+      "col": 9,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ISLAM",
+      "row": 4,
+      "col": 13,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "BEAMTE",
+      "row": 3,
+      "col": 5,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "ANLIEGEN",
+      "row": 1,
+      "col": 15,
+      "len": 8,
+      "score": 55
+    },
+    {
+      "word": "LEBER",
+      "row": 1,
+      "col": 2,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "BELGIEN",
+      "row": 1,
+      "col": 16,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "GUENTER",
+      "row": 1,
+      "col": 14,
+      "len": 7,
+      "score": 55
+    },
+    {
+      "word": "EROTISCH",
+      "row": 1,
+      "col": 10,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "STAENDER",
+      "row": 1,
+      "col": 8,
+      "len": 8,
+      "score": 50
+    },
+    {
+      "word": "ASKESE",
+      "row": 3,
+      "col": 1,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "PLATT",
+      "row": 1,
+      "col": 4,
+      "len": 5,
+      "score": 50
+    }
+  ],
+  "repeats_excluded": 403
+}
