@@ -37,6 +37,8 @@ pub struct HexConfig {
     pub three_letter_weight: f64,
     /// Soft penalty per white cell that belongs to three words (they make filling much harder).
     pub triple_weight: f64,
+    /// Soft penalty per white cell that belongs to only one word (an unchecked letter).
+    pub single_weight: f64,
     /// 180° rotational symmetry.
     pub symmetric: bool,
     pub steps_per_restart: usize,
@@ -58,6 +60,7 @@ impl Default for HexConfig {
             two_letter_weight: 0.0,
             three_letter_weight: 0.0,
             triple_weight: 0.0,
+            single_weight: 0.0,
             symmetric: false,
             steps_per_restart: 6000,
             max_restarts: 200,
@@ -297,6 +300,7 @@ fn energy(pattern: &HexPattern, config: &HexConfig) -> (usize, f64) {
                 whites.push((x, y));
                 match word_count[y * d + x] {
                     0 => hard += 1,
+                    1 => soft += config.single_weight,
                     3 => soft += config.triple_weight,
                     _ => {}
                 }
