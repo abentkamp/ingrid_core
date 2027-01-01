@@ -430,7 +430,7 @@ pub fn generate_hex_pattern(config: &HexConfig, rng: &mut impl Rng) -> Option<He
                 let (Some(&from), Some(&to)) = (barred.choose(rng), free.choose(rng)) else {
                     continue;
                 };
-                let (from_m, to_m) = (mirror_edge(from), mirror_edge(to));
+                let to_m = mirror_edge(to);
                 if config.symmetric && (pattern.bars[to_m.0][to_m.1] || to_m == from) {
                     continue;
                 }

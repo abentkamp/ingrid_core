@@ -136,11 +136,75 @@ enum Cmd {
         #[command(flatten)]
         opts: FillOpts,
     },
+    /// Generate new hexagonal puzzles (words in three directions, bars between cells)
+    HexGenerate {
+        /// Number of puzzles to generate
+        #[arg(long, default_value_t = 1)]
+        count: u64,
+        /// Number of the first puzzle
+        #[arg(long, default_value_t = 1)]
+        start: u64,
+        /// Base seed of the series
+        #[arg(long)]
+        seed: u64,
+        /// Directory holding the puzzle directories
+        #[arg(long, default_value = "puzzles-hex")]
+        out: PathBuf,
+        /// Overwrite existing puzzle directories
+        #[arg(long)]
+        force: bool,
+        #[command(flatten)]
+        hex: HexOpts,
+        #[command(flatten)]
+        opts: FillOpts,
+    },
+    /// Refill a hexagonal puzzle after the blocklist changed (grid settings come from puzzle.json)
+    HexRefill {
+        /// Puzzle directory, e.g. puzzles-hex/001
+        dir: PathBuf,
+        /// Refill even if the words were approved, clues exist, or the round cap is reached
+        #[arg(long)]
+        force: bool,
+        /// Discard the current pattern and generate a new one
+        #[arg(long)]
+        new_pattern: bool,
+        #[command(flatten)]
+        opts: FillOpts,
+    },
     /// Rebuild puzzles/index.json from the puzzle directories
     Index {
         #[arg(long, default_value = "puzzles")]
         out: PathBuf,
     },
+}
+
+/// Grid settings of hexagonal puzzles (the word settings are in `FillOpts`).
+#[derive(Args, Debug, Clone)]
+struct HexOpts {
+    /// Cells per side of the big hexagon
+    #[arg(long, default_value_t = 6)]
+    side: usize,
+    /// Minimum number of bars (thick lines between cells, ending a word in one direction)
+    #[arg(long, default_value_t = 90)]
+    min_bars: usize,
+    /// Maximum number of bars
+    #[arg(long, default_value_t = 130)]
+    max_bars: usize,
+    /// Minimum number of black hexagons
+    #[arg(long, default_value_t = 0)]
+    hex_min_blocks: usize,
+    /// Maximum number of black hexagons
+    #[arg(long, default_value_t = 0)]
+    hex_max_blocks: usize,
+    /// Longest word
+    #[arg(long, default_value_t = 7)]
+    hex_max_len: usize,
+    /// Grid preference: penalty per cell that belongs to three words
+    #[arg(long, default_value_t = 1.0)]
+    triple_penalty: f64,
+    /// Grid preference: penalty per cell that belongs to only one word (unchecked letter)
+    #[arg(long, default_value_t = 1.0)]
+    single_penalty: f64,
 }
 
 #[derive(Args, Debug, Clone)]
@@ -383,6 +447,18 @@ fn words_in_other_puzzles(out: &Path, number: u64) -> Result<BTreeSet<String>> {
     Ok(used)
 }
 
+/// Series folders whose words must not repeat in `out` either: the German square puzzles
+/// (`puzzles/`) and the German hexagonal ones (`puzzles-hex/`) share one vocabulary.
+fn related_series_dirs(out: &Path) -> Vec<PathBuf> {
+    let name = out.file_name().map(|n| n.to_string_lossy().to_string());
+    let parent = out.parent().unwrap_or(Path::new(""));
+    match name.as_deref() {
+        Some("puzzles") => vec![parent.join("puzzles-hex")],
+        Some("puzzles-hex") => vec![parent.join("puzzles")],
+        _ => vec![],
+    }
+}
+
 /// The word list for puzzle `number`: without words used in other puzzles of the series (unless
 /// `--allow-repeats`), so no word repeats across puzzles. Returns the list and the number of
 /// distinct words excluded.
@@ -395,7 +471,11 @@ fn words_for_puzzle(
     if opts.allow_repeats {
         return Ok((words.clone(), 0));
     }
-    let used = words_in_other_puzzles(out, number)?;
+    let mut used = words_in_other_puzzles(out, number)?;
+    for dir in related_series_dirs(out) {
+        // Number 0 matches no puzzle, so every puzzle there counts.
+        used.extend(words_in_other_puzzles(&dir, 0)?);
+    }
     let mut words = words.clone();
     words
         .words
@@ -764,7 +844,7 @@ fn read_puzzle(dir: &Path) -> Result<Value> {
 }
 
 fn puzzle_words(puzzle: &Value) -> Vec<String> {
-    ["across", "down"]
+    ["across", "down", "up"]
         .iter()
         .flat_map(|dir| puzzle[dir].as_array().cloned().unwrap_or_default())
         .filter_map(|entry| entry["word"].as_str().map(str::to_string))
@@ -1237,6 +1317,369 @@ fn cmd_hex(
     Ok(())
 }
 
+// ---------------------------------------------------------------------------------------------
+// Hexagonal puzzles.
+
+fn hex_config_from(hex: &HexOpts, opts: &FillOpts) -> HexConfig {
+    HexConfig {
+        side: hex.side,
+        min_blocks: hex.hex_min_blocks,
+        max_blocks: hex.hex_max_blocks,
+        min_bars: hex.min_bars,
+        max_bars: hex.max_bars,
+        min_entry_len: opts.min_entry_len,
+        max_len: hex.hex_max_len,
+        triple_weight: hex.triple_penalty,
+        single_weight: hex.single_penalty,
+        symmetric: opts.symmetric,
+        ..HexConfig::default()
+    }
+}
+
+fn hex_settings_json(config: &HexConfig) -> Value {
+    json!({
+        "side": config.side,
+        "min_blocks": config.min_blocks,
+        "max_blocks": config.max_blocks,
+        "min_bars": config.min_bars,
+        "max_bars": config.max_bars,
+        "min_entry_len": config.min_entry_len,
+        "max_len": config.max_len,
+        "triple_penalty": config.triple_weight,
+        "single_penalty": config.single_weight,
+        "symmetric": config.symmetric,
+    })
+}
+
+fn hex_config_from_json(v: &Value) -> Result<HexConfig> {
+    let num = |key: &str| {
+        v[key]
+            .as_u64()
+            .map(|n| n as usize)
+            .ok_or_else(|| Error(format!("puzzle.json settings.hex lacks {key}")))
+    };
+    Ok(HexConfig {
+        side: num("side")?,
+        min_blocks: num("min_blocks")?,
+        max_blocks: num("max_blocks")?,
+        min_bars: num("min_bars")?,
+        max_bars: num("max_bars")?,
+        min_entry_len: num("min_entry_len")?,
+        max_len: num("max_len")?,
+        triple_weight: v["triple_penalty"].as_f64().unwrap_or(0.0),
+        single_weight: v["single_penalty"].as_f64().unwrap_or(0.0),
+        symmetric: v["symmetric"].as_bool().unwrap_or(false),
+        ..HexConfig::default()
+    })
+}
+
+fn dir_name(dir: Direction) -> &'static str {
+    match dir {
+        Direction::Across => "across",
+        Direction::Down => "down",
+        Direction::UpRight => "up",
+    }
+}
+
+/// The pattern as stored in puzzle.json: rows and columns 1-based like the entries.
+fn hex_pattern_json(pattern: &HexPattern) -> Value {
+    let d = pattern.dim();
+    let mut blocks = vec![];
+    let mut bars = vec![];
+    for y in 0..d {
+        for x in 0..d {
+            if !ingrid_core::hex::is_cell(pattern.side, x, y) {
+                continue;
+            }
+            if pattern.blocks[y * d + x] {
+                blocks.push(json!([y + 1, x + 1]));
+            }
+            for (k, &dir) in ingrid_core::hex::DIRECTIONS.iter().enumerate() {
+                if pattern.bars.get(y * d + x).is_some_and(|b| b[k]) {
+                    bars.push(json!([y + 1, x + 1, dir_name(dir)]));
+                }
+            }
+        }
+    }
+    json!({ "side": pattern.side, "blocks": blocks, "bars": bars })
+}
+
+fn hex_pattern_from_json(v: &Value) -> Result<HexPattern> {
+    let side = v["side"]
+        .as_u64()
+        .ok_or_else(|| Error("puzzle.json hex lacks side".into()))? as usize;
+    let d = ingrid_core::hex::dim(side);
+    let mut blocks = vec![false; d * d];
+    let mut bars = vec![[false; 3]; d * d];
+    let bad = || Error("invalid hex pattern in puzzle.json".into());
+    for b in v["blocks"].as_array().ok_or_else(bad)? {
+        let (r, c) = (b[0].as_u64().ok_or_else(bad)? as usize, b[1].as_u64().ok_or_else(bad)? as usize);
+        blocks[(r - 1) * d + c - 1] = true;
+    }
+    for b in v["bars"].as_array().ok_or_else(bad)? {
+        let (r, c) = (b[0].as_u64().ok_or_else(bad)? as usize, b[1].as_u64().ok_or_else(bad)? as usize);
+        let k = ["across", "down", "up"]
+            .iter()
+            .position(|&n| Some(n) == b[2].as_str())
+            .ok_or_else(bad)?;
+        bars[(r - 1) * d + c - 1][k] = true;
+    }
+    Ok(HexPattern { side, blocks, bars })
+}
+
+fn hex_fill(words: &LoadedWords, pattern: &HexPattern, fill_seed: u64, opts: &FillOpts) -> Option<Fill> {
+    let (solution, entries) = try_fill_hex(&words.words, pattern, fill_seed, opts)?;
+    Some(Fill {
+        entries,
+        solution: solution.into_iter().map(|row| row.into_iter().collect()).collect(),
+    })
+}
+
+/// Starting at `first_attempt`, generate hexagonal patterns until one fills.
+fn find_hex_puzzle(
+    base_seed: u64,
+    number: u64,
+    first_attempt: u64,
+    words: &LoadedWords,
+    opts: &FillOpts,
+    config: &HexConfig,
+) -> Result<(u64, HexPattern, Fill, u64)> {
+    for attempt in first_attempt..first_attempt + opts.max_patterns {
+        let mut rng = SmallRng::seed_from_u64(derive_seed(base_seed, number, STREAM_PATTERN, attempt));
+        let Some(pattern) = generate_hex_pattern(config, &mut rng) else {
+            eprintln!("  Nr. {number}: pattern attempt {attempt}: no legal pattern");
+            continue;
+        };
+        let fill_seed = derive_seed(base_seed, number, STREAM_FILL, attempt);
+        let started = Instant::now();
+        match hex_fill(words, &pattern, fill_seed, opts) {
+            Some(fill) => {
+                eprintln!("  Nr. {number}: pattern attempt {attempt} filled in {:.2?}", started.elapsed());
+                return Ok((attempt, pattern, fill, fill_seed));
+            }
+            None => eprintln!(
+                "  Nr. {number}: pattern attempt {attempt} unfillable ({:.2?})",
+                started.elapsed()
+            ),
+        }
+    }
+    Err(Error(format!(
+        "Nr. {number}: no fillable pattern in {} candidates",
+        opts.max_patterns
+    )))
+}
+
+fn hex_puzzle_json(
+    meta: &PuzzleMeta,
+    pattern: &HexPattern,
+    fill: &Fill,
+    fill_seed: u64,
+    words: &LoadedWords,
+    opts: &FillOpts,
+    config: &HexConfig,
+) -> Result<Value> {
+    let hints = choose_hints(
+        fill,
+        derive_seed(meta.base_seed, meta.number, STREAM_HINTS, meta.pattern_attempt),
+        opts.hint_letters,
+        &opts.hint_exclude,
+    )?;
+    let hint_entry = &fill.entries[hints.word];
+
+    let mut rng = SmallRng::seed_from_u64(derive_seed(
+        meta.base_seed,
+        meta.number,
+        STREAM_SHUFFLE,
+        meta.pattern_attempt,
+    ));
+    let mut lists = serde_json::Map::new();
+    for dir in [Direction::Across, Direction::UpRight, Direction::Down] {
+        let mut entries: Vec<&Entry> = fill.entries.iter().filter(|e| e.dir == dir).collect();
+        entries.shuffle(&mut rng);
+        lists.insert(
+            dir_name(dir).to_string(),
+            json!(entries.iter().map(|e| e.to_json()).collect::<Vec<_>>()),
+        );
+    }
+
+    let solution_text = fill.solution.join("\n");
+    let mut puzzle = json!({
+        "series": opts.series,
+        "lang": opts.lang,
+        "grid": "hex",
+        "number": meta.number,
+        "base_seed": meta.base_seed,
+        "pattern_attempt": meta.pattern_attempt,
+        "fill_seed": fill_seed,
+        "refill_round": meta.refill_round,
+        "blocklist_commit": blocklist_commit(&opts.lists.blocklist),
+        "wordlist_hash": words.hash,
+        "words_checked": false,
+        "solution_hash": fnv1a(&[solution_text.as_bytes()]),
+        "settings": {
+            "min_score": opts.min_score,
+            "short_min_score": opts.short_min_score,
+            "short_len": opts.short_len,
+            "fill_tries": opts.fill_tries,
+            "hint_letters": opts.hint_letters,
+            "hint_exclude": opts.hint_exclude,
+            "hex": hex_settings_json(config),
+        },
+        "hex": hex_pattern_json(pattern),
+        "width": pattern.dim(),
+        "height": pattern.dim(),
+        "solution": fill.solution,
+        "hint_word": {
+            "word": hint_entry.word,
+            "row": hint_entry.row + 1,
+            "col": hint_entry.col + 1,
+            "dir": dir_name(hint_entry.dir),
+        },
+        "hint_letter": hints.letter.to_string(),
+        "revealed_count": hints.revealed.len(),
+        "revealed": hints.revealed.iter().map(|&(r, c)| json!([r + 1, c + 1])).collect::<Vec<_>>(),
+    });
+    for (key, value) in lists {
+        puzzle[key] = value;
+    }
+    Ok(puzzle)
+}
+
+fn write_hex_puzzle(dir: &Path, pattern: &HexPattern, puzzle: &Value) -> Result<()> {
+    fs::create_dir_all(dir)
+        .map_err(|err| Error(format!("Couldn't create '{}': {err}", dir.display())))?;
+    // A readable picture of the pattern (no letters), like grid.txt of the square puzzles.
+    fs::write(dir.join("grid.txt"), pattern.render(None))
+        .map_err(|err| Error(format!("Couldn't write grid.txt: {err}")))?;
+    let text = serde_json::to_string_pretty(puzzle).unwrap() + "\n";
+    fs::write(dir.join("puzzle.json"), text)
+        .map_err(|err| Error(format!("Couldn't write puzzle.json: {err}")))?;
+    Ok(())
+}
+
+fn cmd_hex_generate(
+    count: u64,
+    start: u64,
+    seed: u64,
+    out: &Path,
+    force: bool,
+    hex: &HexOpts,
+    opts: &FillOpts,
+) -> Result<()> {
+    let config = hex_config_from(hex, opts);
+    let all_words = load_words(opts)?;
+    for number in start..start + count {
+        let dir = out.join(format!("{number:03}"));
+        if dir.join("puzzle.json").exists() && !force {
+            return Err(Error(format!(
+                "'{}' already exists; use --force or hex-refill",
+                dir.display()
+            )));
+        }
+        let (words, repeats_excluded) = words_for_puzzle(&all_words, out, number, opts)?;
+        let (attempt, pattern, fill, fill_seed) =
+            find_hex_puzzle(seed, number, 0, &words, opts, &config)?;
+        let meta = PuzzleMeta {
+            number,
+            base_seed: seed,
+            pattern_attempt: attempt,
+            refill_round: 0,
+        };
+        let mut puzzle = hex_puzzle_json(&meta, &pattern, &fill, fill_seed, &words, opts, &config)?;
+        puzzle["repeats_excluded"] = json!(repeats_excluded);
+        write_hex_puzzle(&dir, &pattern, &puzzle)?;
+        println!("{}", dir.display());
+    }
+    rebuild_index(out)
+}
+
+fn cmd_hex_refill(dir: &Path, force: bool, new_pattern: bool, opts: &FillOpts) -> Result<()> {
+    let old = read_puzzle(dir)?;
+    let mut opts = opts.clone();
+    if let Some(series) = old["series"].as_str() {
+        opts.series = series.to_string();
+    }
+    if let Some(lang) = old["lang"].as_str() {
+        opts.lang = lang.to_string();
+    }
+    // Hint settings stay as they were, too.
+    if let Some(n) = old["settings"]["hint_letters"].as_u64() {
+        opts.hint_letters = n as usize;
+    }
+    if let Some(e) = old["settings"]["hint_exclude"].as_str() {
+        opts.hint_exclude = e.to_string();
+    }
+    let opts = &opts;
+    let config = hex_config_from_json(&old["settings"]["hex"])?;
+    if !force {
+        if old["words_checked"].as_bool() == Some(true) {
+            return Err(Error("Words are already approved; use --force to refill anyway".into()));
+        }
+        if dir.join("clues.json").exists() {
+            return Err(Error("clues.json exists; use --force to refill anyway".into()));
+        }
+        if old["refill_round"].as_u64().unwrap_or(0) >= MAX_REFILL_ROUNDS {
+            return Err(Error(format!(
+                "Reached {MAX_REFILL_ROUNDS} refill rounds; decide by hand, or use --force"
+            )));
+        }
+    }
+    let number = old["number"].as_u64().ok_or("puzzle.json lacks number".to_string())?;
+    let base_seed = old["base_seed"]
+        .as_u64()
+        .ok_or("puzzle.json lacks base_seed".to_string())?;
+    let old_attempt = old["pattern_attempt"].as_u64().unwrap_or(0);
+    let refill_round = old["refill_round"].as_u64().unwrap_or(0) + 1;
+
+    let out = dir.parent().unwrap_or(Path::new("."));
+    let (mut words, repeats_excluded) = words_for_puzzle(&load_words(opts)?, out, number, opts)?;
+    let exclude_path = dir.join("exclude.txt");
+    let excluded = read_word_set(&exclude_path)?;
+    if !excluded.is_empty() {
+        words
+            .words
+            .retain(|(word, _)| !excluded.contains(&word.to_lowercase()));
+        let exclude_raw = fs::read(&exclude_path).unwrap_or_default();
+        words.hash = fnv1a(&[words.hash.as_bytes(), &exclude_raw]);
+    }
+
+    let pattern = hex_pattern_from_json(&old["hex"])?;
+    let fill_seed = derive_seed(base_seed, number, STREAM_FILL, old_attempt);
+    let refilled = if new_pattern {
+        None
+    } else {
+        hex_fill(&words, &pattern, fill_seed, opts)
+    };
+    let (attempt, pattern, fill, fill_seed) = match refilled {
+        Some(fill) => {
+            eprintln!("  Nr. {number}: same pattern refilled");
+            (old_attempt, pattern, fill, fill_seed)
+        }
+        None => {
+            eprintln!("  Nr. {number}: generating a new pattern");
+            find_hex_puzzle(base_seed, number, old_attempt + 1, &words, opts, &config)?
+        }
+    };
+
+    let meta = PuzzleMeta {
+        number,
+        base_seed,
+        pattern_attempt: attempt,
+        refill_round,
+    };
+    let mut puzzle = hex_puzzle_json(&meta, &pattern, &fill, fill_seed, &words, opts, &config)?;
+    puzzle["repeats_excluded"] = json!(repeats_excluded);
+    if !excluded.is_empty() {
+        puzzle["excluded"] = json!(excluded
+            .iter()
+            .map(|w| w.to_uppercase())
+            .collect::<Vec<_>>());
+    }
+    write_hex_puzzle(dir, &pattern, &puzzle)?;
+    println!("{} (round {refill_round})", dir.display());
+    rebuild_index(out)
+}
+
 fn main() -> Result<()> {
     let cli = Cli::parse();
     match &cli.command {
@@ -1283,6 +1726,21 @@ fn main() -> Result<()> {
             (*min_bars, *max_bars),
             opts,
         ),
+        Cmd::HexGenerate {
+            count,
+            start,
+            seed,
+            out,
+            force,
+            hex,
+            opts,
+        } => cmd_hex_generate(*count, *start, *seed, out, *force, hex, opts),
+        Cmd::HexRefill {
+            dir,
+            force,
+            new_pattern,
+            opts,
+        } => cmd_hex_refill(dir, *force, *new_pattern, opts),
         Cmd::Index { out } => rebuild_index(out),
     }
 }

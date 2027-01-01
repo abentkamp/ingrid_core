@@ -320,3 +320,24 @@ as in classic crosswords. 013 (16 × 16, 46 blocks) filled on the first pattern.
 `--hint-exclude E` keeps E out of the pre-filled-letter choice (E is ~19% of all letters, nearly
 twice as frequent as A; the user asked for another letter than E in 012).
 
+
+## Hexagonal puzzles ("Zuordnungs-Wabenkreuzwort", since 2027-01)
+
+A big hexagon (6 cells per side, 91 letters), words in three directions (Waagerecht, Aufwärts,
+Abwärts), thick lines (bars) between cells instead of black squares; words of 4–7 letters.
+Folder `puzzles-hex/`, template `typst/hex.typ`; `scripts/build.sh` builds `puzzle-NNN.pdf` and
+`puzzle-NNN-ohne-loesung.pdf`. Background and measurements: PLAN.md, "Hexagonal grids".
+
+```bash
+./target/release/zkw hex-generate --seed 5000 --start N --count 1 \
+   --series "Zuordnungs-Wabenkreuzwort" --hint-exclude E
+./target/release/zkw unchecked puzzles-hex/NNN
+./target/release/zkw hex-refill puzzles-hex/NNN      # grid settings come from puzzle.json
+./target/release/zkw approve puzzles-hex/NNN
+```
+
+- Same word rules, blocklist and approved list as the German series; no word repeats across
+  `puzzles/` and `puzzles-hex/` (both directions).
+- Grid defaults (`zkw hex-generate --help`): 90–130 bars, no black hexagons, triple and single
+  penalty 1, max length 7 (`--min-entry-len 4` as usual).
+- `clues.json` has three lists: `across` (Waagerecht), `up` (Aufwärts), `down` (Abwärts).

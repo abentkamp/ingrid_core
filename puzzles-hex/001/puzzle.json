@@ -1,0 +1,898 @@
+{
+  "series": "Zuordnungs-Wabenkreuzwort",
+  "lang": "de",
+  "grid": "hex",
+  "number": 1,
+  "base_seed": 5000,
+  "pattern_attempt": 0,
+  "fill_seed": 12603956685531945761,
+  "refill_round": 0,
+  "blocklist_commit": "2f9d14a23d808e14ec9f505034215fc3c53bd6c1",
+  "wordlist_hash": "0d597ca98007fddd",
+  "words_checked": true,
+  "solution_hash": "10f755c726f25b0a",
+  "settings": {
+    "min_score": 50,
+    "short_min_score": 40,
+    "short_len": 3,
+    "fill_tries": 30,
+    "hint_letters": 4,
+    "hint_exclude": "E",
+    "hex": {
+      "side": 6,
+      "min_blocks": 0,
+      "max_blocks": 0,
+      "min_bars": 90,
+      "max_bars": 130,
+      "min_entry_len": 4,
+      "max_len": 7,
+      "triple_penalty": 1.0,
+      "single_penalty": 1.0,
+      "symmetric": false
+    }
+  },
+  "hex": {
+    "side": 6,
+    "blocks": [],
+    "bars": [
+      [
+        1,
+        6,
+        "down"
+      ],
+      [
+        1,
+        7,
+        "down"
+      ],
+      [
+        1,
+        8,
+        "down"
+      ],
+      [
+        2,
+        5,
+        "across"
+      ],
+      [
+        2,
+        5,
+        "up"
+      ],
+      [
+        2,
+        6,
+        "down"
+      ],
+      [
+        2,
+        7,
+        "down"
+      ],
+      [
+        2,
+        8,
+        "up"
+      ],
+      [
+        2,
+        9,
+        "across"
+      ],
+      [
+        2,
+        9,
+        "up"
+      ],
+      [
+        2,
+        10,
+        "across"
+      ],
+      [
+        2,
+        10,
+        "up"
+      ],
+      [
+        3,
+        4,
+        "up"
+      ],
+      [
+        3,
+        6,
+        "down"
+      ],
+      [
+        3,
+        7,
+        "across"
+      ],
+      [
+        3,
+        7,
+        "down"
+      ],
+      [
+        3,
+        7,
+        "up"
+      ],
+      [
+        3,
+        8,
+        "up"
+      ],
+      [
+        3,
+        10,
+        "up"
+      ],
+      [
+        4,
+        3,
+        "across"
+      ],
+      [
+        4,
+        3,
+        "up"
+      ],
+      [
+        4,
+        4,
+        "across"
+      ],
+      [
+        4,
+        6,
+        "down"
+      ],
+      [
+        4,
+        7,
+        "up"
+      ],
+      [
+        4,
+        9,
+        "across"
+      ],
+      [
+        4,
+        9,
+        "down"
+      ],
+      [
+        4,
+        9,
+        "up"
+      ],
+      [
+        4,
+        10,
+        "across"
+      ],
+      [
+        4,
+        10,
+        "up"
+      ],
+      [
+        5,
+        2,
+        "across"
+      ],
+      [
+        5,
+        2,
+        "up"
+      ],
+      [
+        5,
+        3,
+        "across"
+      ],
+      [
+        5,
+        4,
+        "across"
+      ],
+      [
+        5,
+        5,
+        "across"
+      ],
+      [
+        5,
+        6,
+        "across"
+      ],
+      [
+        5,
+        6,
+        "up"
+      ],
+      [
+        5,
+        7,
+        "across"
+      ],
+      [
+        5,
+        8,
+        "up"
+      ],
+      [
+        5,
+        9,
+        "down"
+      ],
+      [
+        5,
+        10,
+        "up"
+      ],
+      [
+        6,
+        1,
+        "across"
+      ],
+      [
+        6,
+        1,
+        "up"
+      ],
+      [
+        6,
+        2,
+        "across"
+      ],
+      [
+        6,
+        2,
+        "up"
+      ],
+      [
+        6,
+        3,
+        "across"
+      ],
+      [
+        6,
+        4,
+        "across"
+      ],
+      [
+        6,
+        5,
+        "across"
+      ],
+      [
+        6,
+        5,
+        "down"
+      ],
+      [
+        6,
+        5,
+        "up"
+      ],
+      [
+        6,
+        6,
+        "across"
+      ],
+      [
+        6,
+        7,
+        "across"
+      ],
+      [
+        6,
+        7,
+        "up"
+      ],
+      [
+        6,
+        8,
+        "across"
+      ],
+      [
+        6,
+        8,
+        "down"
+      ],
+      [
+        6,
+        9,
+        "across"
+      ],
+      [
+        6,
+        9,
+        "down"
+      ],
+      [
+        6,
+        9,
+        "up"
+      ],
+      [
+        6,
+        10,
+        "across"
+      ],
+      [
+        6,
+        10,
+        "up"
+      ],
+      [
+        7,
+        1,
+        "up"
+      ],
+      [
+        7,
+        2,
+        "up"
+      ],
+      [
+        7,
+        3,
+        "up"
+      ],
+      [
+        7,
+        4,
+        "down"
+      ],
+      [
+        7,
+        4,
+        "up"
+      ],
+      [
+        7,
+        5,
+        "down"
+      ],
+      [
+        7,
+        5,
+        "up"
+      ],
+      [
+        7,
+        6,
+        "across"
+      ],
+      [
+        7,
+        6,
+        "up"
+      ],
+      [
+        7,
+        7,
+        "across"
+      ],
+      [
+        7,
+        8,
+        "across"
+      ],
+      [
+        7,
+        8,
+        "down"
+      ],
+      [
+        7,
+        9,
+        "across"
+      ],
+      [
+        7,
+        9,
+        "down"
+      ],
+      [
+        7,
+        10,
+        "up"
+      ],
+      [
+        8,
+        1,
+        "across"
+      ],
+      [
+        8,
+        1,
+        "up"
+      ],
+      [
+        8,
+        2,
+        "up"
+      ],
+      [
+        8,
+        3,
+        "up"
+      ],
+      [
+        8,
+        4,
+        "down"
+      ],
+      [
+        8,
+        5,
+        "across"
+      ],
+      [
+        8,
+        5,
+        "down"
+      ],
+      [
+        8,
+        5,
+        "up"
+      ],
+      [
+        8,
+        6,
+        "across"
+      ],
+      [
+        8,
+        6,
+        "down"
+      ],
+      [
+        8,
+        6,
+        "up"
+      ],
+      [
+        8,
+        7,
+        "across"
+      ],
+      [
+        8,
+        7,
+        "down"
+      ],
+      [
+        8,
+        8,
+        "across"
+      ],
+      [
+        8,
+        8,
+        "down"
+      ],
+      [
+        9,
+        1,
+        "across"
+      ],
+      [
+        9,
+        1,
+        "up"
+      ],
+      [
+        9,
+        2,
+        "across"
+      ],
+      [
+        9,
+        2,
+        "up"
+      ],
+      [
+        9,
+        3,
+        "across"
+      ],
+      [
+        9,
+        4,
+        "down"
+      ],
+      [
+        9,
+        5,
+        "down"
+      ],
+      [
+        9,
+        6,
+        "down"
+      ],
+      [
+        9,
+        7,
+        "down"
+      ],
+      [
+        10,
+        1,
+        "across"
+      ],
+      [
+        10,
+        1,
+        "up"
+      ],
+      [
+        10,
+        2,
+        "across"
+      ],
+      [
+        10,
+        3,
+        "across"
+      ],
+      [
+        10,
+        3,
+        "down"
+      ],
+      [
+        10,
+        4,
+        "across"
+      ],
+      [
+        10,
+        4,
+        "down"
+      ],
+      [
+        10,
+        5,
+        "across"
+      ],
+      [
+        10,
+        5,
+        "down"
+      ],
+      [
+        10,
+        6,
+        "across"
+      ],
+      [
+        10,
+        6,
+        "down"
+      ],
+      [
+        11,
+        1,
+        "across"
+      ]
+    ]
+  },
+  "width": 11,
+  "height": 11,
+  "solution": [
+    "#####PERLEN",
+    "####HNOTERE",
+    "###ZEITAERA",
+    "##EINAMUREP",
+    "#TMERIAFUGE",
+    "CISGYDEEDEL",
+    "HELENERIPN#",
+    "OFAIREZPE##",
+    "RSNELIAS###",
+    "AEDOUTO####",
+    "LESSER#####"
+  ],
+  "hint_word": {
+    "word": "TIEFSEE",
+    "row": 5,
+    "col": 2,
+    "dir": "down"
+  },
+  "hint_letter": "I",
+  "revealed_count": 13,
+  "revealed": [
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      11,
+      2
+    ]
+  ],
+  "across": [
+    {
+      "word": "PERLEN",
+      "row": 1,
+      "col": 6,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "FUGE",
+      "row": 5,
+      "col": 8,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "AERA",
+      "row": 3,
+      "col": 8,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "HELENE",
+      "row": 7,
+      "col": 1,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "NOTE",
+      "row": 2,
+      "col": 6,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "ELIAS",
+      "row": 9,
+      "col": 4,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "FAIR",
+      "row": 8,
+      "col": 2,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ESSER",
+      "row": 11,
+      "col": 2,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "ZEIT",
+      "row": 3,
+      "col": 4,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "NAMUR",
+      "row": 4,
+      "col": 5,
+      "len": 5,
+      "score": 50
+    }
+  ],
+  "up": [
+    {
+      "word": "MIENE",
+      "row": 5,
+      "col": 3,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "GRAT",
+      "row": 6,
+      "col": 4,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "DAUER",
+      "row": 6,
+      "col": 6,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "ROSEN",
+      "row": 11,
+      "col": 6,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "REUE",
+      "row": 7,
+      "col": 7,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "SOLE",
+      "row": 11,
+      "col": 3,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "ETAPPE",
+      "row": 11,
+      "col": 5,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "SENIOR",
+      "row": 6,
+      "col": 3,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "EDER",
+      "row": 11,
+      "col": 2,
+      "len": 4,
+      "score": 50
+    },
+    {
+      "word": "LENIN",
+      "row": 11,
+      "col": 1,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "SUIZID",
+      "row": 11,
+      "col": 4,
+      "len": 6,
+      "score": 55
+    }
+  ],
+  "down": [
+    {
+      "word": "CHORAL",
+      "row": 6,
+      "col": 1,
+      "len": 6,
+      "score": 50
+    },
+    {
+      "word": "NEAPEL",
+      "row": 1,
+      "col": 11,
+      "len": 6,
+      "score": 55
+    },
+    {
+      "word": "LEER",
+      "row": 1,
+      "col": 9,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "ERREGEN",
+      "row": 1,
+      "col": 10,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "MAERZ",
+      "row": 4,
+      "col": 7,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "EMSLAND",
+      "row": 4,
+      "col": 3,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "ZIEGE",
+      "row": 3,
+      "col": 4,
+      "len": 5,
+      "score": 50
+    },
+    {
+      "word": "TIEFSEE",
+      "row": 5,
+      "col": 2,
+      "len": 7,
+      "score": 50
+    },
+    {
+      "word": "IDEE",
+      "row": 5,
+      "col": 6,
+      "len": 4,
+      "score": 55
+    },
+    {
+      "word": "TAUFE",
+      "row": 2,
+      "col": 8,
+      "len": 5,
+      "score": 55
+    },
+    {
+      "word": "HENRY",
+      "row": 2,
+      "col": 5,
+      "len": 5,
+      "score": 55
+    }
+  ],
+  "repeats_excluded": 577
+}
