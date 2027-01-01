@@ -263,3 +263,21 @@ Key point: a cell in three words makes a grid nearly unfillable. Fillable grids 
 such cells: every second row becomes a "comb" of alternating blocks, so its letters belong only to
 the two diagonal words. `--triple-penalty` steers the generator there. Arbitrary two-letter
 "words" did not help (their slots add crossings); 3-letter words are needed, 4+ never filled.
+
+### Bars instead of black hexagons
+
+Bars (thick lines between two neighbouring cells) end a word in one direction only and cost no
+letter. Side 6 (91 cells), max length 6–7, triple penalty 1–3, 8 patterns each:
+
+| Setting | Filled | Words | Letters in only one word |
+|---|---|---|---|
+| 70–90 bars, words ≥ 3 | 0/8 | ~44 | 4–6 |
+| 100–130 bars, words ≥ 3 | 8/8 (ms) | 39–46 | 9–34 |
+| 90–130 bars, words ≥ 3, single penalty 1 | 8/8 (ms) | 46–56 (21–39 of 3 letters) | 2–11 |
+| 90–130 bars, words ≥ 4 | 7/8 | 29–37 | 13–46 |
+| 90–130 bars, words ≥ 4, single penalty 1 | 6/8 | 32–39 | 8–32 |
+| 10–16 blocks + 40–90 bars, words ≥ 3 | 7–8/8 | 34–40 | 5–22 |
+| 10–16 blocks + 50–90 bars, words ≥ 4, single penalty 1 | 1/8 | 30–34 | 6–10 |
+
+Bars make hex grids fillable; with bars alone even words of at least 4 letters work.
+`--single-penalty` keeps unchecked letters rare.
