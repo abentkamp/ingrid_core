@@ -417,6 +417,83 @@ mod tests {
     }
 
     #[test]
+    fn fills_a_tiny_hexagon_with_a_known_solution() {
+        use crate::backtracking_search::find_fill;
+        use crate::grid_config::generate_grid_config;
+        use crate::word_list::{WordList, WordListSourceConfig, WordListSourceConfigProvider};
+
+        // Side 2, no blocks:   B C
+        //                     D E F
+        //                      G H
+        let words = ["bc", "def", "gh", "dg", "beh", "cf", "db", "gec", "hf"];
+        let word_list = WordList::new(
+            vec![WordListSourceConfig {
+                id: "0".into(),
+                enabled: true,
+                provider: WordListSourceConfigProvider::Memory {
+                    words: words.iter().map(|w| ((*w).to_string(), 50)).collect(),
+                },
+                normalization: None,
+            }],
+            None,
+            Some(10),
+            None,
+        );
+        let pattern = HexPattern {
+            side: 2,
+            blocks: vec![false; 9],
+        };
+        let entries = pattern.entries();
+        assert_eq!(entries.len(), 9);
+        let grid_config = generate_grid_config(word_list, &entries, &vec![None; 9], 3, 3, 0);
+        let config = grid_config.to_config_ref();
+        for slot in config.slot_configs {
+            assert!(!config.slot_options[slot.id].is_empty(), "no options for {:?}", slot.slot_spec());
+        }
+        find_fill(&config, None, None).expect("known solution exists");
+    }
+
+    /// Regression test: with two crossings in one cell, propagation must not prune slots that
+    /// are already fixed (this made the search "prove" solvable grids unsolvable).
+    #[test]
+    fn fills_a_tiny_hexagon_with_many_options() {
+        use crate::backtracking_search::find_fill_capped;
+        use crate::grid_config::generate_grid_config;
+        use crate::word_list::{WordList, WordListSourceConfig, WordListSourceConfigProvider};
+
+        let mut words: Vec<(String, u16)> = vec![];
+        for a in 'a'..='z' {
+            for b in 'a'..='z' {
+                words.push((format!("{a}{b}"), 50));
+            }
+        }
+        for w in ["max", "bin", "ein", "mit", "tor", "rad", "hut", "ohr"] {
+            words.push((w.to_string(), 50));
+        }
+        let word_list = WordList::new(
+            vec![WordListSourceConfig {
+                id: "0".into(),
+                enabled: true,
+                provider: WordListSourceConfigProvider::Memory { words },
+                normalization: None,
+            }],
+            None,
+            Some(10),
+            None,
+        );
+        let pattern = HexPattern {
+            side: 2,
+            blocks: vec![false; 9],
+        };
+        let grid_config =
+            generate_grid_config(word_list, &pattern.entries(), &vec![None; 9], 3, 3, 0);
+        for seed in 0..5 {
+            find_fill_capped(&grid_config.to_config_ref(), seed, 30, None)
+                .expect("a fill exists: BIN, EIN, MIT share the middle letter");
+        }
+    }
+
+    #[test]
     fn generated_patterns_are_legal() {
         for symmetric in [false, true] {
             let config = HexConfig {

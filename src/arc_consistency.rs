@@ -418,8 +418,10 @@ pub fn establish_arc_consistency<Adapter: ArcConsistencyAdapter>(
                 other_slot_cell,
                 ..
             }) in cell_idxs.iter().flat_map(|&cell_idx| {
+                // A cell can cross two slots (hex grids); fixed ones are never pruned.
                 config.slot_configs[slot_id].crossings[cell_idx]
                     .iter()
+                    .filter(|crossing| !fixed_slots[crossing.other_slot_id])
                     .map(move |crossing| (cell_idx, crossing))
             }) {
 

@@ -1114,12 +1114,22 @@ fn try_fill_hex(
         opts.min_score.min(opts.short_min_score),
     );
     let config = grid_config.to_config_ref();
+    if std::env::var_os("ZKW_DEBUG").is_some() {
+        for slot in config.slot_configs {
+            eprintln!("{} options {}", slot.slot_key(), config.slot_options[slot.id].len());
+        }
+    }
     let success = find_fill_capped(
         &config,
         fill_seed,
         opts.fill_tries,
         Some(Duration::from_secs(opts.safety_timeout)),
     )
+    .map_err(|err| {
+        if std::env::var_os("ZKW_DEBUG").is_some() {
+            eprintln!("fill failed: {err:?}");
+        }
+    })
     .ok()?;
     let mut solution = vec![vec!['#'; d]; d];
     let mut out = vec![];
