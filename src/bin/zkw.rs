@@ -121,6 +121,9 @@ enum Cmd {
         /// Allow every two-letter combination AA..ZZ as a word (clued e.g. as initials)
         #[arg(long)]
         any_two_letter: bool,
+        /// Grid preference: penalty per cell that belongs to three words
+        #[arg(long, default_value_t = 0.0)]
+        triple_penalty: f64,
         #[command(flatten)]
         opts: FillOpts,
     },
@@ -1157,13 +1160,17 @@ fn cmd_hex(
     count: u64,
     show: usize,
     any_two_letter: bool,
+    triple_penalty: f64,
     opts: &FillOpts,
 ) -> Result<()> {
     let mut words = load_words(opts)?.words;
     if any_two_letter {
         words = with_any_two_letter(&words, opts);
     }
-    let config = hex_config(side, opts);
+    let config = HexConfig {
+        triple_weight: triple_penalty,
+        ..hex_config(side, opts)
+    };
     let mut successes = 0;
     let total = Instant::now();
     for i in 0..count {
@@ -1247,8 +1254,9 @@ fn main() -> Result<()> {
             count,
             show,
             any_two_letter,
+            triple_penalty,
             opts,
-        } => cmd_hex(*side, *seed, *count, *show, *any_two_letter, opts),
+        } => cmd_hex(*side, *seed, *count, *show, *any_two_letter, *triple_penalty, opts),
         Cmd::Index { out } => rebuild_index(out),
     }
 }

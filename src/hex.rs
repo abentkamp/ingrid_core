@@ -31,6 +31,8 @@ pub struct HexConfig {
     /// Soft penalties per 2- and 3-letter entry (when they are allowed at all).
     pub two_letter_weight: f64,
     pub three_letter_weight: f64,
+    /// Soft penalty per white cell that belongs to three words (they make filling much harder).
+    pub triple_weight: f64,
     /// 180° rotational symmetry.
     pub symmetric: bool,
     pub steps_per_restart: usize,
@@ -49,6 +51,7 @@ impl Default for HexConfig {
             max_len: 11,
             two_letter_weight: 0.0,
             three_letter_weight: 0.0,
+            triple_weight: 0.0,
             symmetric: false,
             steps_per_restart: 6000,
             max_restarts: 200,
@@ -266,8 +269,10 @@ fn energy(pattern: &HexPattern, config: &HexConfig) -> (usize, f64) {
         for x in 0..d {
             if pattern.is_white(x, y) {
                 whites.push((x, y));
-                if word_count[y * d + x] == 0 {
-                    hard += 1;
+                match word_count[y * d + x] {
+                    0 => hard += 1,
+                    3 => soft += config.triple_weight,
+                    _ => {}
                 }
             }
         }
@@ -490,6 +495,69 @@ mod tests {
         for seed in 0..5 {
             find_fill_capped(&grid_config.to_config_ref(), seed, 30, None)
                 .expect("a fill exists: BIN, EIN, MIT share the middle letter");
+        }
+    }
+
+    /// Grids filled with random letters: with their words plus many random decoys the search must
+    /// find a fill (perhaps another one).
+    #[test]
+    fn random_solvable_hex_grids_are_filled() {
+        use crate::backtracking_search::find_fill_capped;
+        use crate::grid_config::generate_grid_config;
+        use crate::word_list::{WordList, WordListSourceConfig, WordListSourceConfigProvider};
+
+        let letters: Vec<char> = "eeeeaaannrrsstildo".chars().collect();
+        for seed in 0..12 {
+            let mut rng = SmallRng::seed_from_u64(seed);
+            let config = HexConfig {
+                side: 4,
+                min_blocks: 5,
+                max_blocks: 8,
+                min_entry_len: 2,
+                ..HexConfig::default()
+            };
+            let pattern = generate_hex_pattern(&config, &mut rng).expect("pattern");
+            let d = pattern.dim();
+            let grid: Vec<char> = (0..d * d).map(|_| *letters.choose(&mut rng).unwrap()).collect();
+            let entries = pattern.entries();
+            let mut words: Vec<(String, u16)> = entries
+                .iter()
+                .map(|spec| {
+                    let word: String = (0..spec.length)
+                        .map(|i| {
+                            let (x, y) = spec.direction.cell(spec.start_cell, i);
+                            grid[y * d + x]
+                        })
+                        .collect();
+                    (word, 50)
+                })
+                .collect();
+            for _ in 0..3000 {
+                let len = rng.random_range(2..=7);
+                let word: String = (0..len).map(|_| *letters.choose(&mut rng).unwrap()).collect();
+                words.push((word, 50));
+            }
+            let word_list = WordList::new(
+                vec![WordListSourceConfig {
+                    id: "0".into(),
+                    enabled: true,
+                    provider: WordListSourceConfigProvider::Memory { words },
+                    normalization: None,
+                }],
+                None,
+                Some(10),
+                None,
+            );
+            let grid_config = generate_grid_config(word_list, &entries, &vec![None; d * d], d, d, 0);
+            match find_fill_capped(
+                &grid_config.to_config_ref(),
+                seed,
+                50,
+                Some(std::time::Duration::from_secs(20)),
+            ) {
+                Ok(_) => {}
+                Err(err) => panic!("seed {seed}: solvable grid not filled: {err:?}"),
+            }
         }
     }
 
