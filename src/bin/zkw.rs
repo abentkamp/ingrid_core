@@ -124,6 +124,12 @@ enum Cmd {
         /// Grid preference: penalty per cell that belongs to three words
         #[arg(long, default_value_t = 0.0)]
         triple_penalty: f64,
+        /// Minimum number of bars (thick lines between cells, ending a word in one direction)
+        #[arg(long, default_value_t = 0)]
+        min_bars: usize,
+        /// Maximum number of bars
+        #[arg(long, default_value_t = 0)]
+        max_bars: usize,
         #[command(flatten)]
         opts: FillOpts,
     },
@@ -1161,6 +1167,7 @@ fn cmd_hex(
     show: usize,
     any_two_letter: bool,
     triple_penalty: f64,
+    (min_bars, max_bars): (usize, usize),
     opts: &FillOpts,
 ) -> Result<()> {
     let mut words = load_words(opts)?.words;
@@ -1169,6 +1176,8 @@ fn cmd_hex(
     }
     let config = HexConfig {
         triple_weight: triple_penalty,
+        min_bars,
+        max_bars,
         ..hex_config(side, opts)
     };
     let mut successes = 0;
@@ -1196,9 +1205,10 @@ fn cmd_hex(
             format!(" 2-letter: {}", twos.join(" "))
         });
         println!(
-            "#{i:>3} cells {} blocks {:>2} entries {:>2} 2-letter {:>2} 3-letter {:>2} longest {:>2} cells in 1/2/3 words {:>2}/{:>2}/{:>2}  {} {:.2?} (pattern {:.2?})",
+            "#{i:>3} cells {} blocks {:>2} bars {:>2} entries {:>2} 2-letter {:>2} 3-letter {:>2} longest {:>2} cells in 1/2/3 words {:>2}/{:>2}/{:>2}  {} {:.2?} (pattern {:.2?})",
             stats.cells,
             stats.blocks,
+            stats.bars,
             stats.entries,
             stats.two_letter_entries,
             stats.three_letter_entries,
@@ -1255,8 +1265,19 @@ fn main() -> Result<()> {
             show,
             any_two_letter,
             triple_penalty,
+            min_bars,
+            max_bars,
             opts,
-        } => cmd_hex(*side, *seed, *count, *show, *any_two_letter, *triple_penalty, opts),
+        } => cmd_hex(
+            *side,
+            *seed,
+            *count,
+            *show,
+            *any_two_letter,
+            *triple_penalty,
+            (*min_bars, *max_bars),
+            opts,
+        ),
         Cmd::Index { out } => rebuild_index(out),
     }
 }

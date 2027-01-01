@@ -24,6 +24,10 @@ pub struct HexConfig {
     /// Inclusive range for the number of blocks.
     pub min_blocks: usize,
     pub max_blocks: usize,
+    /// Inclusive range for the number of bars (thick lines between two neighbouring cells, which
+    /// end a word in one direction only).
+    pub min_bars: usize,
+    pub max_bars: usize,
     /// Runs of 2 up to `min_entry_len - 1` cells are forbidden (runs of 1 are fine: the cell is
     /// simply not part of a word in that direction).
     pub min_entry_len: usize,
@@ -47,6 +51,8 @@ impl Default for HexConfig {
             side: 6,
             min_blocks: 14,
             max_blocks: 20,
+            min_bars: 0,
+            max_bars: 0,
             min_entry_len: 4,
             max_len: 11,
             two_letter_weight: 0.0,
@@ -66,12 +72,23 @@ pub struct HexPattern {
     pub side: usize,
     /// `dim * dim` entries; only cells inside the hexagon are meaningful.
     pub blocks: Vec<bool>,
+    /// `dim * dim` entries (or empty for no bars): `bars[i][k]` is a bar between cell `i` and its
+    /// next neighbour in direction `DIRECTIONS[k]`.
+    pub bars: Vec<[bool; 3]>,
+}
+
+/// The three word directions, indexed as in `HexPattern::bars`.
+pub const DIRECTIONS: [Direction; 3] = [Direction::Across, Direction::Down, Direction::UpRight];
+
+fn direction_index(direction: Direction) -> usize {
+    DIRECTIONS.iter().position(|&d| d == direction).unwrap()
 }
 
 #[derive(Debug, Clone, Default)]
 pub struct HexStats {
     pub cells: usize,
     pub blocks: usize,
+    pub bars: usize,
     pub entries: usize,
     pub two_letter_entries: usize,
     pub three_letter_entries: usize,
@@ -142,9 +159,14 @@ impl HexPattern {
         let mut out = vec![];
         for (direction, line) in lines(self.side) {
             let mut current: Vec<(usize, usize)> = vec![];
+            let k = direction_index(direction);
+            let d = self.dim();
             for &(x, y) in &line {
                 if self.is_white(x, y) {
                     current.push((x, y));
+                    if self.bars.get(y * d + x).is_some_and(|bars| bars[k]) {
+                        out.push((direction, std::mem::take(&mut current)));
+                    }
                 } else if !current.is_empty() {
                     out.push((direction, std::mem::take(&mut current)));
                 }
@@ -173,7 +195,10 @@ impl HexPattern {
     #[must_use]
     pub fn stats(&self) -> HexStats {
         let d = self.dim();
-        let mut stats = HexStats::default();
+        let mut stats = HexStats {
+            bars: self.bars.iter().flatten().filter(|&&b| b).count(),
+            ..HexStats::default()
+        };
         let mut word_count = vec![0usize; d * d];
         for (_, cells) in self.runs() {
             if cells.len() < 2 {
@@ -228,7 +253,8 @@ impl HexPattern {
                 };
                 out.push(ch);
                 if x < x1 {
-                    out.push(' ');
+                    let bar = self.bars.get(y * d + x).is_some_and(|bars| bars[0]);
+                    out.push(if bar { '|' } else { ' ' });
                 }
             }
             out.push('\n');
@@ -307,6 +333,25 @@ pub fn generate_hex_pattern(config: &HexConfig, rng: &mut impl Rng) -> Option<He
         .filter(|&i| is_cell(side, i % d, i / d))
         .collect();
     let mirror = |i: usize| d * d - 1 - i;
+    // Edges that can carry a bar: (cell, direction index) with a next cell inside the hexagon.
+    let edges: Vec<(usize, usize)> = cells
+        .iter()
+        .flat_map(|&i| (0..3).map(move |k| (i, k)))
+        .filter(|&(i, k)| {
+            let (x, y) = (i % d, i / d);
+            if k == 2 && y == 0 {
+                return false;
+            }
+            let (nx, ny) = DIRECTIONS[k].cell((x, y), 1);
+            is_cell(side, nx, ny)
+        })
+        .collect();
+    // Under 180° rotation the edge from cell c to its neighbour n becomes the edge from the
+    // mirror of n to the mirror of c (never the same edge: the centre is a cell).
+    let mirror_edge = |(i, k): (usize, usize)| {
+        let (nx, ny) = DIRECTIONS[k].cell((i % d, i / d), 1);
+        (mirror(ny * d + nx), k)
+    };
     let mut best: Option<(f64, HexPattern)> = None;
     let mut legal_restarts = 0;
 
@@ -339,7 +384,29 @@ pub fn generate_hex_pattern(config: &HexConfig, rng: &mut impl Rng) -> Option<He
                 blocks[i] = true;
             }
         }
-        let mut pattern = HexPattern { side, blocks };
+        let mut bars = vec![[false; 3]; d * d];
+        if config.max_bars > 0 {
+            let bar_count = rng.random_range(config.min_bars..=config.max_bars);
+            let mut shuffled = edges.clone();
+            shuffled.shuffle(rng);
+            let mut placed = 0;
+            for &(i, k) in &shuffled {
+                if placed >= bar_count {
+                    break;
+                }
+                if bars[i][k] {
+                    continue;
+                }
+                bars[i][k] = true;
+                placed += 1;
+                if config.symmetric {
+                    let (mi, mk) = mirror_edge((i, k));
+                    bars[mi][mk] = true;
+                    placed += 1;
+                }
+            }
+        }
+        let mut pattern = HexPattern { side, blocks, bars };
         let (mut hard, mut soft) = energy(&pattern, config);
 
         for step in 0..config.steps_per_restart {
@@ -349,13 +416,48 @@ pub fn generate_hex_pattern(config: &HexConfig, rng: &mut impl Rng) -> Option<He
             let progress = step as f64 / config.steps_per_restart as f64;
             let temperature = 3.0 * (1.0 - progress) + 0.05 * progress;
 
+            let has_blocks = pattern.blocks.iter().any(|&b| b);
+            if config.max_bars > 0 && (!has_blocks || rng.random_bool(0.5)) {
+                // Move a random bar to a random free edge.
+                let barred: Vec<(usize, usize)> =
+                    edges.iter().copied().filter(|&(i, k)| pattern.bars[i][k]).collect();
+                let free: Vec<(usize, usize)> =
+                    edges.iter().copied().filter(|&(i, k)| !pattern.bars[i][k]).collect();
+                let (Some(&from), Some(&to)) = (barred.choose(rng), free.choose(rng)) else {
+                    continue;
+                };
+                let (from_m, to_m) = (mirror_edge(from), mirror_edge(to));
+                if config.symmetric && (pattern.bars[to_m.0][to_m.1] || to_m == from) {
+                    continue;
+                }
+                let apply = |p: &mut HexPattern, on: (usize, usize), off: (usize, usize)| {
+                    p.bars[off.0][off.1] = false;
+                    p.bars[on.0][on.1] = true;
+                    if config.symmetric {
+                        let (off_m, on_m) = (mirror_edge(off), mirror_edge(on));
+                        p.bars[off_m.0][off_m.1] = false;
+                        p.bars[on_m.0][on_m.1] = true;
+                    }
+                };
+                apply(&mut pattern, to, from);
+                let (new_hard, new_soft) = energy(&pattern, config);
+                let delta = HARD_WEIGHT * (new_hard as f64 - hard as f64) + (new_soft - soft);
+                if delta <= 0.0 || rng.random::<f64>() < (-delta / temperature).exp() {
+                    hard = new_hard;
+                    soft = new_soft;
+                } else {
+                    apply(&mut pattern, from, to);
+                }
+                continue;
+            }
+
             let block_cells: Vec<usize> =
                 cells.iter().copied().filter(|&i| pattern.blocks[i]).collect();
             let white_cells: Vec<usize> =
                 cells.iter().copied().filter(|&i| !pattern.blocks[i]).collect();
             let (Some(&from), Some(&to)) = (block_cells.choose(rng), white_cells.choose(rng))
             else {
-                break;
+                continue;
             };
             let (from_m, to_m) = (mirror(from), mirror(to));
             if config.symmetric && (pattern.blocks[to_m] || (from == from_m) != (to == to_m)) {
@@ -447,6 +549,7 @@ mod tests {
         let pattern = HexPattern {
             side: 2,
             blocks: vec![false; 9],
+            bars: vec![],
         };
         let entries = pattern.entries();
         assert_eq!(entries.len(), 9);
@@ -489,6 +592,7 @@ mod tests {
         let pattern = HexPattern {
             side: 2,
             blocks: vec![false; 9],
+            bars: vec![],
         };
         let grid_config =
             generate_grid_config(word_list, &pattern.entries(), &vec![None; 9], 3, 3, 0);
@@ -557,6 +661,49 @@ mod tests {
             ) {
                 Ok(_) => {}
                 Err(err) => panic!("seed {seed}: solvable grid not filled: {err:?}"),
+            }
+        }
+    }
+
+    #[test]
+    fn bars_split_runs_in_one_direction_only() {
+        // Side 2, no blocks, one bar between the centre (1,1) and its right neighbour (2,1).
+        let mut bars = vec![[false; 3]; 9];
+        bars[4][0] = true;
+        let p = HexPattern { side: 2, blocks: vec![false; 9], bars };
+        let lens = |dir: Direction| -> Vec<usize> {
+            let mut l: Vec<usize> = p.runs().into_iter().filter(|(d, _)| *d == dir).map(|(_, c)| c.len()).collect();
+            l.sort_unstable();
+            l
+        };
+        assert_eq!(lens(Direction::Across), vec![1, 2, 2, 2]);
+        assert_eq!(lens(Direction::Down), vec![2, 2, 3]);
+        assert_eq!(lens(Direction::UpRight), vec![2, 2, 3]);
+    }
+
+    #[test]
+    fn generated_bar_patterns_are_legal_and_symmetric() {
+        let config = HexConfig {
+            min_blocks: 0,
+            max_blocks: 0,
+            min_bars: 30,
+            max_bars: 40,
+            min_entry_len: 3,
+            max_len: 7,
+            symmetric: true,
+            ..HexConfig::default()
+        };
+        let mut rng = SmallRng::seed_from_u64(5);
+        let p = generate_hex_pattern(&config, &mut rng).expect("pattern");
+        assert_eq!(energy(&p, &config).0, 0);
+        assert!(p.blocks.iter().all(|&b| !b));
+        let d = p.dim();
+        for i in 0..d * d {
+            for k in 0..3 {
+                if p.bars[i][k] {
+                    let (nx, ny) = DIRECTIONS[k].cell((i % d, i / d), 1);
+                    assert!(p.bars[d * d - 1 - (ny * d + nx)][k], "bar without mirror image");
+                }
             }
         }
     }
