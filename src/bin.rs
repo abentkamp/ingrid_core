@@ -159,7 +159,7 @@ fn main() -> Result<(), Error> {
     if args.print_words || args.shuffle_words {
         let entries = grid_entries(&grid_config.to_config_ref(), &result.choices);
 
-        for direction in [Direction::Across, Direction::Down] {
+        for direction in [Direction::Across, Direction::Down, Direction::UpRight] {
             let mut group: Vec<_> = entries
                 .iter()
                 .filter(|entry| entry.direction == direction)
@@ -177,6 +177,7 @@ fn main() -> Result<(), Error> {
                 match direction {
                     Direction::Across => "Across",
                     Direction::Down => "Down",
+                    Direction::UpRight => "Up",
                 }
             );
 

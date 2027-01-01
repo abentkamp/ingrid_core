@@ -10,6 +10,8 @@ use ingrid_core::backtracking_search::{find_fill_capped, FillFailure};
 use ingrid_core::grid_config::{
     generate_grid_config_from_template_string, grid_entries, Direction, OwnedGridConfig,
 };
+use ingrid_core::grid_config::generate_grid_config;
+use ingrid_core::hex::{generate_hex_pattern, HexConfig, HexPattern};
 use ingrid_core::pattern::{generate_pattern, Pattern, PatternConfig};
 use ingrid_core::word_list::{WordList, WordListSourceConfig, WordListSourceConfigProvider};
 use rand::prelude::*;
@@ -99,6 +101,26 @@ enum Cmd {
         /// Print the patterns (and fills) of the first N
         #[arg(long, default_value_t = 0)]
         show: usize,
+        #[command(flatten)]
+        opts: FillOpts,
+    },
+    /// Hexagonal grids: generate patterns and test-fill them, for measuring the fill success rate
+    Hex {
+        /// Cells per side of the big hexagon
+        #[arg(long, default_value_t = 6)]
+        side: usize,
+        /// Base seed
+        #[arg(long, default_value_t = 0)]
+        seed: u64,
+        /// Number of patterns
+        #[arg(long, default_value_t = 1)]
+        count: u64,
+        /// Print the patterns (and fills) of the first N
+        #[arg(long, default_value_t = 0)]
+        show: usize,
+        /// Allow every two-letter combination AA..ZZ as a word (clued e.g. as initials)
+        #[arg(long)]
+        any_two_letter: bool,
         #[command(flatten)]
         opts: FillOpts,
     },
@@ -429,6 +451,7 @@ impl Entry {
             .map(|i| match self.dir {
                 Direction::Across => (self.row, self.col + i),
                 Direction::Down => (self.row + i, self.col),
+                Direction::UpRight => (self.row - i, self.col + i),
             })
             .collect()
     }
@@ -673,7 +696,7 @@ fn puzzle_json(
             "word": hint_entry.word,
             "row": hint_entry.row + 1,
             "col": hint_entry.col + 1,
-            "dir": match hint_entry.dir { Direction::Across => "across", Direction::Down => "down" },
+            "dir": match hint_entry.dir { Direction::Across => "across", Direction::Down => "down", Direction::UpRight => "up" },
         },
         "hint_letter": hints.letter.to_string(),
         "revealed_count": hints.revealed.len(),
@@ -1027,6 +1050,162 @@ fn cmd_pattern(seed: u64, count: u64, show: usize, opts: &FillOpts) -> Result<()
     Ok(())
 }
 
+// ---------------------------------------------------------------------------------------------
+// Hexagonal grids (experimental).
+
+fn hex_config(side: usize, opts: &FillOpts) -> HexConfig {
+    HexConfig {
+        side,
+        min_blocks: opts.min_blocks,
+        max_blocks: opts.max_blocks,
+        min_entry_len: opts.min_entry_len,
+        max_len: opts.max_len,
+        two_letter_weight: opts.two_letter_penalty,
+        three_letter_weight: opts.three_letter_penalty,
+        symmetric: opts.symmetric,
+        ..HexConfig::default()
+    }
+}
+
+/// Adds every two-letter combination that isn't a word yet, at the short-word minimum score.
+fn with_any_two_letter(words: &[(String, u16)], opts: &FillOpts) -> Vec<(String, u16)> {
+    let mut out = words.to_vec();
+    let known: BTreeSet<String> = words.iter().map(|(w, _)| w.clone()).collect();
+    for a in 'A'..='Z' {
+        for b in 'A'..='Z' {
+            let word = format!("{a}{b}");
+            if !known.contains(&word) {
+                out.push((word, opts.short_min_score.min(opts.min_score)));
+            }
+        }
+    }
+    out
+}
+
+/// Fills a hexagonal pattern; returns the solution rows (axial array, '#' for blocks and
+/// outside cells) and the entries.
+fn try_fill_hex(
+    words: &[(String, u16)],
+    pattern: &HexPattern,
+    fill_seed: u64,
+    opts: &FillOpts,
+) -> Option<(Vec<Vec<char>>, Vec<Entry>)> {
+    let word_list = WordList::new(
+        vec![WordListSourceConfig {
+            id: "0".into(),
+            enabled: true,
+            provider: WordListSourceConfigProvider::Memory {
+                words: words.to_vec(),
+            },
+            normalization: None,
+        }],
+        None,
+        Some(opts.max_len),
+        None,
+    );
+    let d = pattern.dim();
+    let entries = pattern.entries();
+    let grid_config = generate_grid_config(
+        word_list,
+        &entries,
+        &vec![None; d * d],
+        d,
+        d,
+        opts.min_score.min(opts.short_min_score),
+    );
+    let config = grid_config.to_config_ref();
+    let success = find_fill_capped(
+        &config,
+        fill_seed,
+        opts.fill_tries,
+        Some(Duration::from_secs(opts.safety_timeout)),
+    )
+    .ok()?;
+    let mut solution = vec![vec!['#'; d]; d];
+    let mut out = vec![];
+    for entry in grid_entries(&config, &success.choices) {
+        let word = entry.normalized_string?.to_uppercase();
+        let (col, row) = entry.start_cell;
+        let entry = Entry {
+            word,
+            row,
+            col,
+            dir: entry.direction,
+            score: entry.score.unwrap_or(0),
+        };
+        for ((r, c), ch) in entry.cells().into_iter().zip(entry.word.chars()) {
+            solution[r][c] = ch;
+        }
+        out.push(entry);
+    }
+    Some((solution, out))
+}
+
+fn cmd_hex(
+    side: usize,
+    seed: u64,
+    count: u64,
+    show: usize,
+    any_two_letter: bool,
+    opts: &FillOpts,
+) -> Result<()> {
+    let mut words = load_words(opts)?.words;
+    if any_two_letter {
+        words = with_any_two_letter(&words, opts);
+    }
+    let config = hex_config(side, opts);
+    let mut successes = 0;
+    let total = Instant::now();
+    for i in 0..count {
+        let mut rng = SmallRng::seed_from_u64(derive_seed(seed, i, STREAM_PATTERN, 0));
+        let started = Instant::now();
+        let Some(pattern) = generate_hex_pattern(&config, &mut rng) else {
+            println!("#{i:>3} no legal pattern found ({:.2?})", started.elapsed());
+            continue;
+        };
+        let generation = started.elapsed();
+        let stats = pattern.stats();
+        let started = Instant::now();
+        let outcome = try_fill_hex(&words, &pattern, derive_seed(seed, i, STREAM_FILL, 0), opts);
+        if outcome.is_some() {
+            successes += 1;
+        }
+        let two_letter_words = outcome.as_ref().map_or(String::new(), |(_, entries)| {
+            let twos: Vec<&str> = entries
+                .iter()
+                .filter(|e| e.word.len() == 2)
+                .map(|e| e.word.as_str())
+                .collect();
+            format!(" 2-letter: {}", twos.join(" "))
+        });
+        println!(
+            "#{i:>3} cells {} blocks {:>2} entries {:>2} 2-letter {:>2} 3-letter {:>2} longest {:>2} cells in 1/2/3 words {:>2}/{:>2}/{:>2}  {} {:.2?} (pattern {:.2?})",
+            stats.cells,
+            stats.blocks,
+            stats.entries,
+            stats.two_letter_entries,
+            stats.three_letter_entries,
+            stats.longest_entry,
+            stats.cells_by_word_count[1],
+            stats.cells_by_word_count[2],
+            stats.cells_by_word_count[3],
+            if outcome.is_some() { "FILLED    " } else { "unfillable" },
+            started.elapsed(),
+            generation,
+        );
+        if (i as usize) < show {
+            let fill = outcome.as_ref().map(|(solution, _)| solution.as_slice());
+            println!("{}{}\n", pattern.render(fill), two_letter_words);
+        }
+    }
+    println!(
+        "\n{successes}/{count} filled ({:.0}%), total {:.1?}",
+        100.0 * successes as f64 / count.max(1) as f64,
+        total.elapsed()
+    );
+    Ok(())
+}
+
 fn main() -> Result<()> {
     let cli = Cli::parse();
     match &cli.command {
@@ -1052,6 +1231,14 @@ fn main() -> Result<()> {
             show,
             opts,
         } => cmd_pattern(*seed, *count, *show, opts),
+        Cmd::Hex {
+            side,
+            seed,
+            count,
+            show,
+            any_two_letter,
+            opts,
+        } => cmd_hex(*side, *seed, *count, *show, *any_two_letter, opts),
         Cmd::Index { out } => rebuild_index(out),
     }
 }

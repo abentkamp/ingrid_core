@@ -13,6 +13,7 @@ pub mod arc_consistency;
 pub mod backtracking_search;
 pub mod dupe_index;
 pub mod grid_config;
+pub mod hex;
 pub mod pattern;
 pub mod types;
 pub mod util;

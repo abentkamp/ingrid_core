@@ -236,12 +236,10 @@ pub fn establish_arc_consistency<Adapter: ArcConsistencyAdapter>(
                 .crossings
                 .iter()
                 .enumerate()
-                .filter(|(_, crossing_opt)| {
-                    if let Some(crossing) = crossing_opt {
-                        !fixed_slots[crossing.other_slot_id]
-                    } else {
-                        false
-                    }
+                .filter(|(_, crossings)| {
+                    crossings
+                        .iter()
+                        .any(|crossing| !fixed_slots[crossing.other_slot_id])
                 })
                 .map(|(cell_idx, _)| cell_idx)
                 .collect(),
@@ -288,8 +286,11 @@ pub fn establish_arc_consistency<Adapter: ArcConsistencyAdapter>(
                     .crossings
                     .iter()
                     .enumerate()
-                    .filter_map(|(cell_idx, crossing)| {
-                        crossing.as_ref().map(|crossing| {
+                    .flat_map(|(cell_idx, crossings)| {
+                        crossings.iter().map(move |crossing| (cell_idx, crossing))
+                    })
+                    .map(|(cell_idx, crossing)| {
+                        {
                             // We'll increment the weight of each constraint affecting this slot
                             // by the number of options it removed divided by the number of
                             // options we started with (IOW, the percentage of the slot's
@@ -304,7 +305,7 @@ pub fn establish_arc_consistency<Adapter: ArcConsistencyAdapter>(
                                 (slot_states[slot_id].blame_counts[cell_idx] as f32)
                                     / initial_count,
                             )
-                        })
+                        }
                     })
                     .collect(),
             });
@@ -330,7 +331,8 @@ pub fn establish_arc_consistency<Adapter: ArcConsistencyAdapter>(
             // If the reason we're removing this word is that it conflicted with this crossing slot,
             // we don't need to enqueue it because we already know the crossing doesn't have any
             // matching options.
-            if blamed_cell_idx == Some(cell_idx) {
+            // (With two crossings in one cell, the other one still needs the update.)
+            if blamed_cell_idx == Some(cell_idx) && slot_config.crossings[cell_idx].len() <= 1 {
                 continue;
             }
 
@@ -338,18 +340,20 @@ pub fn establish_arc_consistency<Adapter: ArcConsistencyAdapter>(
             // glyph in this position, and there's a crossing entry that has at least one option
             // relying on the glyph, enqueue the cell so that we can propagate the impact further.
             if glyph_counts_for_cell[glyph_id] == 0 {
-                let Some(crossing) = &slot_config.crossings[cell_idx] else {
-                    continue;
-                };
-
-                if fixed_slots[crossing.other_slot_id] {
-                    continue;
+                let mut needs_enqueue = false;
+                for crossing in &slot_config.crossings[cell_idx] {
+                    if fixed_slots[crossing.other_slot_id] {
+                        continue;
+                    }
+                    let crossing_glyph_count = slot_states[crossing.other_slot_id]
+                        .get_glyph_counts(adapter)[crossing.other_slot_cell][glyph_id];
+                    if crossing_glyph_count > 0 {
+                        needs_enqueue = true;
+                        break;
+                    }
                 }
 
-                let crossing_glyph_count = slot_states[crossing.other_slot_id]
-                    .get_glyph_counts(adapter)[crossing.other_slot_cell][glyph_id];
-
-                if crossing_glyph_count > 0 {
+                if needs_enqueue {
                     if slot_states[slot_id].queued_cell_idxs.is_none() {
                         slot_states[slot_id].queued_cell_idxs =
                             Some(Vec::with_capacity(slot_config.length));
@@ -400,23 +404,24 @@ pub fn establish_arc_consistency<Adapter: ArcConsistencyAdapter>(
             // We want to examine the slot's cells in descending order of crossing weight.
             let mut cell_idxs = slot_states[slot_id].queued_cell_idxs.take().unwrap();
             cell_idxs.sort_by_cached_key(|&cell_idx| {
-                let crossing_id = config.slot_configs[slot_id].crossings[cell_idx]
-                    .as_ref()
-                    .expect("queued cell_idx must have a crossing")
-                    .crossing_id;
-                Reverse(FloatOrd(crossing_weights[crossing_id]))
+                let max_weight = config.slot_configs[slot_id].crossings[cell_idx]
+                    .iter()
+                    .map(|crossing| crossing_weights[crossing.crossing_id])
+                    .fold(f32::MIN, f32::max);
+                Reverse(FloatOrd(max_weight))
             });
 
             // For each queued cell, go through the crossing slot's options and eliminate any that
             // are incompatible with this slot's possible values.
-            for cell_idx in cell_idxs {
-                let &Crossing {
-                    other_slot_id,
-                    other_slot_cell,
-                    ..
-                } = config.slot_configs[slot_id].crossings[cell_idx]
-                    .as_ref()
-                    .unwrap();
+            for (cell_idx, &Crossing {
+                other_slot_id,
+                other_slot_cell,
+                ..
+            }) in cell_idxs.iter().flat_map(|&cell_idx| {
+                config.slot_configs[slot_id].crossings[cell_idx]
+                    .iter()
+                    .map(move |crossing| (cell_idx, crossing))
+            }) {
 
                 let other_slot_config = &config.slot_configs[other_slot_id];
                 let other_slot_options = &config.slot_options[other_slot_id];
@@ -567,11 +572,8 @@ pub fn establish_arc_consistency_for_static_grid(
             config.slot_configs[slot_id]
                 .crossings
                 .iter()
-                .filter(|crossing| {
-                    crossing
-                        .as_ref()
-                        .map_or(false, |crossing| !fixed_slots[crossing.other_slot_id])
-                })
+                .flatten()
+                .filter(|crossing| !fixed_slots[crossing.other_slot_id])
                 .count() as f32
         })
         .collect();

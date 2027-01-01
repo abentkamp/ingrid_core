@@ -36,6 +36,20 @@ pub type GridCoord = (usize, usize);
 pub enum Direction {
     Across,
     Down,
+    /// Hexagonal grids only (stored in axial coordinates): up and to the right, (x + 1, y - 1).
+    UpRight,
+}
+
+impl Direction {
+    /// The coordinates of the cell `cell_idx` steps from `start` in this direction.
+    #[must_use]
+    pub fn cell(self, start: GridCoord, cell_idx: usize) -> GridCoord {
+        match self {
+            Direction::Across => (start.0 + cell_idx, start.1),
+            Direction::Down => (start.0, start.1 + cell_idx),
+            Direction::UpRight => (start.0 + cell_idx, start.1 - cell_idx),
+        }
+    }
 }
 
 /// A struct representing a crossing between one slot and another, referencing the other slot's id
@@ -54,7 +68,9 @@ pub struct SlotConfig {
     pub start_cell: GridCoord,
     pub direction: Direction,
     pub length: usize,
-    pub crossings: Vec<Option<Crossing>>,
+    /// For each cell of the slot, the other slots crossing it there (at most one in square grids,
+    /// up to two in hexagonal grids).
+    pub crossings: Vec<Vec<Crossing>>,
     pub min_score_override: Option<u16>,
     pub filter_pattern: Option<Regex>,
 }
@@ -64,10 +80,7 @@ impl SlotConfig {
     #[must_use]
     pub fn cell_coords(&self) -> Vec<GridCoord> {
         (0..self.length)
-            .map(|cell_idx| match self.direction {
-                Direction::Across => (self.start_cell.0 + cell_idx, self.start_cell.1),
-                Direction::Down => (self.start_cell.0, self.start_cell.1 + cell_idx),
-            })
+            .map(|cell_idx| self.direction.cell(self.start_cell, cell_idx))
             .collect()
     }
 
@@ -211,14 +224,17 @@ pub fn sort_slot_options(
                 .crossings
                 .iter()
                 .zip(&word.glyphs)
-                .map(|(crossing, &glyph)| match crossing {
-                    Some(crossing) => {
-                        let crossing_counts_by_cell =
-                            &glyph_counts_by_cell_by_slot[crossing.other_slot_id];
+                .map(|(crossings, &glyph)| {
+                    crossings
+                        .iter()
+                        .map(|crossing| {
+                            let crossing_counts_by_cell =
+                                &glyph_counts_by_cell_by_slot[crossing.other_slot_id];
 
-                        (crossing_counts_by_cell[crossing.other_slot_cell][glyph] as f32).log10()
-                    }
-                    None => 0.0,
+                            (crossing_counts_by_cell[crossing.other_slot_cell][glyph] as f32)
+                                .log10()
+                        })
+                        .sum::<f32>()
                 })
                 .fold(0.0, |a, b| a + b)
                 / (slot_config.length as f32);
@@ -254,6 +270,7 @@ impl SlotSpec {
         let direction: Option<Direction> = match key_parts[2] {
             "across" => Some(Direction::Across),
             "down" => Some(Direction::Down),
+            "upright" => Some(Direction::UpRight),
             _ => None,
         };
         let length: Result<usize, _> = key_parts[3].parse();
@@ -275,6 +292,7 @@ impl SlotSpec {
         let direction = match self.direction {
             Direction::Across => "across",
             Direction::Down => "down",
+            Direction::UpRight => "upright",
         };
         format!(
             "{},{},{},{}",
@@ -294,10 +312,7 @@ impl SlotSpec {
     #[must_use]
     pub fn cell_coords(&self) -> Vec<GridCoord> {
         (0..self.length)
-            .map(|cell_idx| match self.direction {
-                Direction::Across => (self.start_cell.0 + cell_idx, self.start_cell.1),
-                Direction::Down => (self.start_cell.0, self.start_cell.1 + cell_idx),
-            })
+            .map(|cell_idx| self.direction.cell(self.start_cell, cell_idx))
             .collect()
     }
 }
@@ -374,22 +389,15 @@ pub fn generate_slot_configs(entries: &[SlotSpec]) -> (Vec<SlotConfig>, usize) {
 
     // Now we can build the actual slot configs.
     for (entry_idx, entry) in entries.iter().enumerate() {
-        let crossings: Vec<Option<Crossing>> = entry
+        let crossings: Vec<Vec<Crossing>> = entry
             .cell_coords()
             .iter()
             .map(|&loc| {
-                let crossing_idxs: Vec<_> = cell_by_loc[&loc]
+                cell_by_loc[&loc]
                     .entries
                     .iter()
                     .filter(|&&(e, _)| e != entry_idx)
-                    .collect();
-
-                if crossing_idxs.is_empty() {
-                    None
-                } else if crossing_idxs.len() > 1 {
-                    panic!("More than two entries crossing in cell?");
-                } else {
-                    let &(other_slot_id, other_slot_cell) = crossing_idxs[0];
+                    .map(|&(other_slot_id, other_slot_cell)| {
 
                     let crossing_id = if let Some(found_constraint_id) = constraint_id_cache
                         .iter()
@@ -403,12 +411,13 @@ pub fn generate_slot_configs(entries: &[SlotSpec]) -> (Vec<SlotConfig>, usize) {
                         constraint_id_cache.len() - 1
                     };
 
-                    Some(Crossing {
+                    Crossing {
                         other_slot_id,
                         other_slot_cell,
                         crossing_id,
+                    }
                     })
-                }
+                    .collect()
             })
             .collect();
 
@@ -686,16 +695,7 @@ fn build_filled_grid(config: &GridConfig, choices: &[Choice]) -> Vec<Option<char
         let word = &config.word_list.words[slot_config.length][word_id];
 
         for (cell_idx, &glyph) in word.glyphs.iter().enumerate() {
-            let (x, y) = match slot_config.direction {
-                Direction::Across => (
-                    slot_config.start_cell.0 + cell_idx,
-                    slot_config.start_cell.1,
-                ),
-                Direction::Down => (
-                    slot_config.start_cell.0,
-                    slot_config.start_cell.1 + cell_idx,
-                ),
-            };
+            let (x, y) = slot_config.direction.cell(slot_config.start_cell, cell_idx);
 
             grid[y * config.width + x] = Some(config.word_list.glyphs[glyph]);
         }

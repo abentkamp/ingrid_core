@@ -217,19 +217,19 @@ fn calculate_slot_weight(
     config.slot_configs[slot_id]
         .crossings
         .iter()
+        .flatten()
         .map(|crossing| match crossing {
-            Some(Crossing {
+            Crossing {
                 other_slot_id,
                 crossing_id,
                 ..
-            }) => {
+            } => {
                 if slots[*other_slot_id].remaining_option_count > 1 {
                     crossing_weights[*crossing_id]
                 } else {
                     0.0
                 }
             }
-            None => 0.0,
         })
         .sum()
 }
