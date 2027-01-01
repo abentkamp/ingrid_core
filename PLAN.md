@@ -239,3 +239,27 @@ sammlung.pdf
 3. Typst template with placeholder clues; user reviews the layout.
 4. Clue doc for 001–003; user ticks or edits, Claude reads it back.
 5. Final PDFs (single files and collection); review and adjust before scaling up.
+
+## Hexagonal grids (experiment, 2027-01)
+
+A big hexagon of hexagonal cells, words in three directions (Waagerecht, Aufwärts, Abwärts).
+Code: `src/hex.rs` (axial coordinates, pattern generator), `Direction::UpRight`, up to two
+crossings per cell in the solver, `zkw hex` for fill-rate measurements.
+
+Measured with the German list, 8 patterns each, 60 s per fill:
+
+| Setting | Filled |
+|---|---|
+| side 6 (91 cells), words ≥ 4, any block count / length | 0/8 in every variant |
+| side 6, words ≥ 3, max length 10 | 0/8 |
+| side 6, words ≥ 2 or any two-letter combination, max length 10 | 0/8 |
+| side 6, words ≥ 3, max length 7, triple penalty 1 | 1/8 |
+| side 6, any two-letter combination, max length 7, triple penalty 1 | 2/8 |
+| side 6, words ≥ 3, max length 6, triple penalty 3 | 3/8 |
+| side 5 (61 cells), any two-letter combination, max length 7, triple penalty 1 | 3/8 |
+| side 5, words ≥ 3, max length 7, triple penalty 1 | 6/8 (each in < 1 s) |
+
+Key point: a cell in three words makes a grid nearly unfillable. Fillable grids have (almost) no
+such cells: every second row becomes a "comb" of alternating blocks, so its letters belong only to
+the two diagonal words. `--triple-penalty` steers the generator there. Arbitrary two-letter
+"words" did not help (their slots add crossings); 3-letter words are needed, 4+ never filled.
